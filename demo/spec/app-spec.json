@@ -1,0 +1,253 @@
+{
+  "name": "Data Bash demo",
+  "slicers": [
+    {
+      "column": "'dim-datum'[Jahr]",
+      "label": "Year",
+      "multi": false,
+      "default": [
+        2026
+      ]
+    },
+    {
+      "column": "'dim-region'[Region]",
+      "label": "Region",
+      "multi": true,
+      "sortBy": "'dim-region'[Sortierung]"
+    }
+  ],
+  "resolution": "fullhd",
+  "pages": [
+    {
+      "name": "Revenue",
+      "width": 1920,
+      "height": 1080,
+      "tiles": [
+        {
+          "id": "y4k8vsp",
+          "rect": [
+            327,
+            123,
+            774,
+            894
+          ],
+          "visual": "chartkitchen",
+          "bindings": {
+            "category": "'dim-gesellschaft'[Short name]",
+            "actual": "'_Measures'[Revenue AC]",
+            "plan": "'_Measures'[Revenue PL]"
+          },
+          "objects": {
+            "chart": {
+              "orientation": "bars",
+              "comparisonMode": "plan",
+              "showAbsoluteVariance": true,
+              "showRelativeVariance": true,
+              "invert": false,
+              "smartStart": false,
+              "showTotal": false,
+              "template": "C04",
+              "templateApplied": "C04",
+              "dualVariance": false,
+              "waterfallStyle": false
+            },
+            "labels": {
+              "displayUnits": "m",
+              "decimals": 0,
+              "show": true,
+              "fontPreset": "fullhd",
+              "roundedZero": "plain"
+            },
+            "scale": {
+              "capOutliers": "pins"
+            },
+            "ibcsTitle": {
+              "show": true,
+              "kpi": "Revenue vs plan by company",
+              "period": "January to October 2026"
+            }
+          },
+          "title": "Revenue vs plan by company",
+          "sortBy": {
+            "'dim-gesellschaft'[Short name]": "'dim-gesellschaft'[Sortierung]"
+          }
+        },
+        {
+          "id": "9mdtto7",
+          "rect": [
+            1119,
+            123,
+            774,
+            894
+          ],
+          "visual": "chartkitchen",
+          "bindings": {
+            "category": "'dim-datum'[Month Short]",
+            "actual": "'_Measures'[Revenue AC]",
+            "previousYear": "'_Measures'[Revenue PY]",
+            "forecast": "'_Measures'[Revenue FC]"
+          },
+          "objects": {
+            "chart": {
+              "orientation": "columns",
+              "comparisonMode": "py",
+              "showAbsoluteVariance": true,
+              "showRelativeVariance": true,
+              "invert": false,
+              "smartStart": false,
+              "showTotal": true,
+              "template": "C03",
+              "templateApplied": "C03",
+              "dualVariance": false,
+              "waterfallStyle": false
+            },
+            "labels": {
+              "displayUnits": "m",
+              "decimals": 0,
+              "show": true,
+              "fontPreset": "fullhd",
+              "roundedZero": "plain"
+            },
+            "scale": {
+              "capOutliers": "pins"
+            },
+            "ibcsTitle": {
+              "show": true,
+              "kpi": "Revenue vs prior year by month",
+              "period": "January to October 2026"
+            }
+          },
+          "title": "Revenue vs prior year by month",
+          "sortBy": {
+            "'dim-datum'[Month Short]": "'dim-datum'[MonatNr]"
+          }
+        }
+      ],
+      "filters": [
+        {
+          "column": "'dim-datum'[Period Status]",
+          "values": [
+            "Actual"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Group P&L",
+      "width": 1920,
+      "height": 1080,
+      "tiles": [
+        {
+          "id": "3e3g89p",
+          "rect": [
+            327,
+            123,
+            1566,
+            894
+          ],
+          "visual": "pnl",
+          "title": "Group P&L",
+          "bindings": {
+            "levels": [
+              "'dim-konten'[L1 EN]",
+              "'dim-konten'[L2 EN]",
+              "'dim-konten'[L3 EN]",
+              "'dim-konten'[L4 EN]"
+            ],
+            "ac": "'_Measures'[AC]",
+            "py": "'_Measures'[PY]",
+            "pl": "'_Measures'[PL]",
+            "fc": "'_Measures'[FC]",
+            "rowType": "'dim-konten'[RowType]",
+            "account": "'dim-konten'[AccountID]",
+            "accountName": "'dim-konten'[Name EN]",
+            "sortOrder": "'dim-konten'[SortOrder]",
+            "formulaDef": "'dim-konten'[FormulaDef EN]",
+            "signConvention": "'dim-konten'[SignConvention]",
+            "displayInvert": "'dim-konten'[DisplayInvert]",
+            "varianceInvert": "'dim-konten'[VarianceInvert]",
+            "comment": "'dim-konten'[Comment EN]"
+          },
+          "objects": {
+            "columns": {
+              "template": "T03A",
+              "templateApplied": "T03A",
+              "minuend": "ac",
+              "showPY": true,
+              "showPL": true,
+              "showMinuend": true,
+              "valueCascade": false,
+              "dPyAbs": true,
+              "dPyBar": false,
+              "dPyWaterfall": false,
+              "dPyPct": true,
+              "dPyPin": false,
+              "dPlAbs": true,
+              "dPlBar": false,
+              "dPlWaterfall": false,
+              "dPlPct": true,
+              "dPlPin": false,
+              "secondBlock": false,
+              "structureSubtotals": true,
+              "structureTotal": false,
+              "showPctRows": true,
+              "thresholds": false,
+              "scenarioMarks": true,
+              "chartLabels": true,
+              "capBars": false,
+              "sort": "cat",
+              "sortBlock": "ytd",
+              "keepBlockOrder": false,
+              "blockKind": "ytd",
+              "leftBlockKind": "month",
+              "reportMonth": "ac"
+            },
+            "numbers": {
+              "decimals": 1,
+              "pctDecimals": 1,
+              "roundedZero": "plain",
+              "scaling": "m"
+            },
+            "titleBlock": {
+              "show": true,
+              "measureLine": "Income statement in million EUR",
+              "unitLine": "DWG Industries SE · nine companies · seven currencies",
+              "periodLine": "January to October 2026 · actual vs prior year and plan"
+            },
+            "style": {
+              "fontPreset": "fullhd",
+              "density": "compact"
+            },
+            "toolbar": {
+              "show": true,
+              "showLegend": true,
+              "foldable": true
+            },
+            "hierarchy": {
+              "defaultLevel": 1
+            }
+          },
+          "showItemsWithNoData": true
+        }
+      ],
+      "filters": [
+        {
+          "column": "'dim-konten'[Statement]",
+          "values": [
+            "Income statement"
+          ]
+        },
+        {
+          "column": "'dim-datum'[Period Status]",
+          "values": [
+            "Actual"
+          ]
+        }
+      ]
+    }
+  ],
+  "lang": "en",
+  "about": "Data Bash 2026 demo: two pages sketched in MockupKitchen, imported with dwg mockup import, on the semantic model \"Budapest BI Forum\".",
+  "footer": "Synthetic demo data. Presentation inspired by IBCS; IBCS® is a registered trademark of the IBCS Institute.",
+  "visualHeaders": true
+}

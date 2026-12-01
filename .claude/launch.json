@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "databash-2026",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8826", "--directory", "C:/Users/MichaelTenner/Desktop/Data Bash 2026"],
+      "port": 8826,
+      "autoPort": false
+    }
+  ]
+}

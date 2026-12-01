@@ -1,213 +1,295 @@
-# Live-Demo dwg cli · Data Bash 2026 (27.11.2026)
+# Live-Demo · Data Bash 2026 (5.12.2026, online, englisch)
 
-**Aussage:** Eine kleine App-Spec (JSON) wird zur Fabric-App-Seite und zum selben Power-BI-Bericht (PBIP). Dieselben
-Original-Visuals (ChartKitchen byDatenWG, P&L Statement byDatenWG), dieselben Felder, dasselbe Layout, und ein Test,
-der beide Seiten gegeneinander prüft.
+**Aussage:** Das Semantikmodell liegt schon in Fabric. Alles andere entsteht in 30 Minuten vor Publikum: zwei Seiten in
+der MockupKitchen skizziert, als Spec exportiert, mit der dwg cli zur Fabric App gemacht, mit der Rayfin CLI deployt,
+mit fabscan geprüft. Vorher gibt es keine App, keine Spec und keine Seite.
 
-Alles läuft **lokal und ohne Fabric**: Mini-DAX rechnet die erzeugten Abfragen auf synthetischen Demodaten
-(Brauerei-Datensatz des Showcase-Modells), ein Browser-Test rendert den echten erzeugten App-Code. Es wird nichts
-deployt und nichts gepusht. Die Darstellung ist an IBCS angelehnt (inspiriert, nicht zertifiziert).
+Stand dieses Drehbuchs: 1.12.2026. Alles Lokale ist geprobt und gemessen. **Der Deploy dieser Demo nach Fabric ist
+noch nicht geprobt** (dafür braucht es Michaels Freigabe); die Deploy-Zeiten stammen vom 17.11.2026 mit demselben
+Modell und einer App mit drei Seiten. Was gemessen ist und was nicht, steht unten in einer eigenen Tabelle.
 
-## Vorher prüfen (am Vorabend und 30 Minuten vor dem Slot)
+Die Darstellung ist an IBCS angelehnt, nicht zertifiziert. Alle Daten sind synthetisch.
 
-| Was | Wo | Erwartet |
+## Vorschlag: Modell und Seiten
+
+**Modell: „Budapest BI Forum“** (lokal als TMDL: `%USERPROFILE%\Desktop\PnL Demo\PnL ChartkitchenDemoKit.SemanticModel`).
+
+- Englische Feldnamen und englische Inhalte (DWG Industries SE, neun Gesellschaften, sieben Währungen), 12 Tabellen,
+  92 Measures. Die Bedienung der App schaltet `"lang": "en"` um, die Zahlen kommen in en-US.
+- Es liegt schon in Fabric und war am 17.11.2026 schon einmal Quelle einer mit dwg erzeugten App.
+- Im dwg-Repo gibt es dazu einen Mini-DAX-Datensatz (`app/test/datasets/budapest.mjs`). Darum lässt sich die Demo
+  lokal ohne Fabric proben, und Schritt 3 zeigt die Seiten schon vor dem Deploy.
+- Nicht ideal: einzelne Spalten heißen deutsch (`Jahr`, `Währung`, `Sortierung`). Sichtbar wird davon nur das Etikett
+  des Jahres-Slicers, das der Feinschliff auf „Year“ setzt.
+
+Nicht genommen: „ZlatyLev Showcase“ (deutsche Feldnamen und Texte), die Demo-Modelle der MockupKitchen (liegen nicht
+in Fabric).
+
+**Zwei Seiten, drei Kacheln, drei Templates:**
+
+| Seite | Kachel | Template | Felder |
+| --- | --- | --- | --- |
+| Revenue | Revenue vs plan by company | C04 (Balken, ΔPL absolut und in Prozent) | `dim-gesellschaft.Short name`, `Revenue AC`, `Revenue PL` |
+| Revenue | Revenue vs prior year by month | C03 (Säulen, ΔPY absolut und in Prozent) | `dim-datum.Month Short`, `Revenue AC`, `Revenue PY`, `Revenue FC` |
+| Group P&L | Group P&L | T03A (GuV, AC gegen PY und PL) | `dim-konten.L1 EN` bis `L4 EN`, `AC`, `PY`, `PL`, `FC`, `RowType` |
+
+Dazu zwei Slicer: Jahr (Vorgabe 2026) und Region. Eine dritte Seite (zum Beispiel „Plan gap“ aus der Referenz
+`specs/budapest-demo.json` oder eine Handy-Seite) passt nur, wenn die Zeit reicht; geprobt sind die zwei Seiten.
+
+## Vorbedingungen
+
+Am Vorabend und noch einmal 30 Minuten vor dem Slot. `.\demo.ps1` ohne Argumente prüft die lokalen Punkte und ändert
+nichts.
+
+| Was | Wie | Erwartet |
 | --- | --- | --- |
-| dwg-Arbeitskopie | `%USERPROFILE%\Desktop\PnL Demo\dwg-cli-databash` | eigener Worktree, losgelöst auf `origin/main` 6dca187 (ChartKitchen 1.58.0.0, P&L 1.8.4.0), `npm ci` gelaufen. Nicht löschen, nicht `git worktree prune` |
-| Generalprobe | `powershell -ExecutionPolicy Bypass -File demo.ps1 -NoLive` | am Ende grüne Zeile „GRÜN: alle Befehle ok“, rund 28 s |
-| Port 8765 frei | `Get-NetTCPConnection -LocalPort 8765 -State Listen` | keine Ausgabe |
-| Schrift im Terminal | Windows Terminal oder PowerShell-Fenster mit Cascadia/Consolas | Umlaute und Δ lesbar |
+| Node, npm, Python | `node --version`, `python --version` | Node 22, Python 3 (gemessen mit Node 22.16, npm 10.9, Python 3.13) |
+| dwg cli | Worktree `%USERPROFILE%\Desktop\PnL Demo\dwg-cli-databash-1205` auf `origin/main` bb8d188, `npm ci` gelaufen | ChartKitchen 1.61.0.0, P&L 1.11.0.0. Nicht löschen. Anderer Ort: `$env:DWG_CLI` |
+| Modell als TMDL | Ordner `…\PnL ChartkitchenDemoKit.SemanticModel\definition` griffbereit (für die MockupKitchen) | 12 Tabellen, 92 Measures |
+| MockupKitchen | datenwgknowledgekitchen.com/mockup-kitchen.html offen, Sprache English, Schalter „IBCS-inspired Templates“ schon einmal eingeschaltet | Version 0.12.1 oben links |
+| Arbeitsordner | `%USERPROFILE%\Desktop\fabric-apps\databash-live` leer, vor allem kein Unterordner `databash-demo` | Anderer Ort: `$env:DATABASH_WORK` |
+| IDs | `$env:DATABASH_WS_ID` (Ziel-Workspace) und `$env:DATABASH_MODEL_ID` (Semantikmodell) in beiden Terminals gesetzt | Suchen: `npx rayfin connector search "Budapest BI Forum" --type fabric-semanticmodel --all-workspaces --json`. Die IDs gehören nicht ins Repo |
+| Rayfin-Anmeldung | `npx rayfin login` kurz vor dem Slot, `npx rayfin login status` | Am 17.11. zeigte `login status` noch anderthalb Stunden Restlaufzeit. Wie lange eine Anmeldung insgesamt hält, ist nicht gemessen |
+| Fabric im Browser | Workspace offen, angemeldet mit dem Konto, das auch `rayfin login` nutzt | Modell „Budapest BI Forum“ sichtbar |
+| Tenant und Kapazität | Schalter „Fabric Apps (preview)“ und „Semantic Model Execute Queries REST API“, Region mit Fabric Apps, Kapazität nicht gedrosselt | Am 17.11. lief es in North Europe. F2 drosselt schnell (429, „capacity exhausted“) |
+| fabscan | `pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"` | `fabscan --version` 0.6.2 oder neuer. Auf dem Demo-Laptop war es am 1.12. nicht installiert |
+| Rückfall-App | zweiter Ordner mit fertigem Gerüst (Schritt 0 am Vorabend einmal ganz laufen lassen, Ordner umbenennen) | Falls das Gerüst live nicht rechtzeitig fertig wird |
+| Download-Ordner | keine alte `mockup-spec.json` in `Downloads` | Sonst heißt der Export `mockup-spec (1).json` |
+| Zwei Terminals | Windows Terminal, Schrift groß, beide in `…\Data Bash 2026\demo` | Terminal 2 nur für Schritt 0 |
 
-Die Hauptkopie `PnL Demo\dwg-cli` gehört anderen Sitzungen und bleibt unberührt.
+## Ablauf mit Zeitmarken
 
-## Ablauf auf der Bühne
+| Zeit | Schritt | Wo | Dauer der Befehle |
+| --- | --- | --- | --- |
+| 0:00 | 0 · Leerer Ordner: Gerüst und Pakete starten | Terminal 2 | 8:47 min im Hintergrund |
+| 2:00 | 1 · MockupKitchen: zwei Seiten, Felder binden, Export | Browser | geübt 6 bis 7 min ohne Reden (geschätzt) |
+| 12:00 | 2 · Spec: importieren, Feinschliff, prüfen | Terminal 1 | 17 s |
+| 15:00 | 3 · App-Seiten: Konnektor, `dwg app page`, lokale Vorschau | Terminal 1, Browser | 2 s plus Vorschau 30 bis 45 s; Konnektor nicht gemessen |
+| 20:00 | 4 · Deploy | Terminal 1 | 2:08 min (17.11.) |
+| 26:00 | 5 · In Fabric ansehen, dann fabscan | Browser, Terminal 1 | fabscan 36 bis 42 s |
+| 30:00 | Ende | | Puffer: rund 2 Minuten in den Schritten 2 und 3 |
 
-Das Skript `demo.ps1` hat einen Block je Schritt. Entweder ganz laufen lassen mit Pause nach jedem Schritt:
+### Schritt 0 · Leerer Ordner (0:00 bis 2:00)
+
+Zeigen: der Workspace in Fabric mit dem Modell, sonst nichts für diese Demo. Der Arbeitsordner ist leer. Dann in
+Terminal 2:
 
 ```powershell
-cd "%USERPROFILE%\Desktop\Data Bash 2026\demo"
-powershell -ExecutionPolicy Bypass -File .\demo.ps1 -Pause
+.\demo.ps1 -Step scaffold
 ```
 
-oder die Blöcke einzeln in ein PowerShell-Fenster einfügen: **zuerst Schritt 0**, dann 1 bis 6 in Reihenfolge.
-Schritt 0 legt die Pfade fest, leert `demo\out` und definiert die Hilfsfunktion `run`, die jeden Befehl in Cyan
-anzeigt und dann ausführt. Ein Lauf als Skript mit `-Record` schreibt die Fallback-Dateien nach `shots\` neu.
+Das führt aus:
 
-Gemessene Laufzeiten (26.11.2026, Demo-Laptop, zwei Läufe als Skript):
+```powershell
+npx -y '@microsoft/create-rayfin@latest' --project-name databash-demo --template blankapp   # 3:56 min
+cd databash-demo
+npx -y npm@11 install                                                                       # 4:25 min
+node scripts\scaffold.mjs analytics                                                         # 0:26 min (= npm run pack:add -- analytics)
+```
 
-| Schritt | Inhalt | Laufzeit |
+Sagen: Das ist die einzige lange Wartezeit, und sie gehört npm, nicht dem Playbook. Darum läuft sie jetzt nebenher.
+
+- Der `npm install`, den `create-rayfin` selbst startet, bricht mit „npm install failed with code 1“ ab. Das ist das
+  bekannte Problem von npm 10 mit Workspaces und erwartet; npm 11 installiert danach sauber. Das Skript sagt es an.
+- Das Gerüst muss bis 15:00 fertig sein (fertig bei etwa 9:00, sechs Minuten Luft).
+- **Rückfall:** Ist es bei 15:00 nicht fertig oder gescheitert: `$env:DATABASH_WORK` auf den Ordner mit der
+  Rückfall-App setzen und weitermachen. Ehrlich ansagen.
+
+### Schritt 1 · MockupKitchen (2:00 bis 12:00)
+
+Rund 85 Klicks, 22 Eingaben, 2 Ziehvorgänge (gezählt mit einem Browser-Skript; die Maschine braucht 64 s).
+
+1. **Start-Assistent** (15 Klicks): „New“ → Fabric App → Full HD → „Own model (TMDL)“ → „Choose folder …“ → Ordner
+   `definition` des Modells → Kennzeichen „12 tables, 92 measures“ → Free grid → 1 page → Filters Left → Create.
+2. **Seite Revenue:** Stift am Reiter → „Revenue“. Die zwei unteren Kacheln entfernen. Linke Kachel → Templates →
+   „Selected tile only“ → **C04** → „Set up“: Category `Short name`, AC `Revenue AC`, Reference `Revenue PL`, Titel.
+   Rechte Kachel → Templates → **C03** → „Set up“: `Month Short`, `Revenue AC`, Reference `Revenue PY` und
+   `Revenue FC`, Titel.
+3. **Seite Group P&L:** „+ Page“ → umbenennen → drei Kacheln entfernen → Templates → Filter „P&L Statement“ →
+   **T03A** → „Set up“: Rows `L1 EN` bis `L4 EN` (Suche „ EN“), „+ AC“, Reference `PY` und `PL`, „+ FC“, „+ RowType“.
+4. **Slicer und Rahmen:** `Jahr` und `Region` aus dem Modell in den Bereich FILTERS ziehen. Reiter „Zones“: Vorgabe
+   2026 beim Jahr, Art „List“ bei Region. Die zwei Demo-Chips unter „Saved filters“ löschen. Projektname oben links
+   und Titel im Kopfband gleich: **„Data Bash demo“** (daraus wird der Modulname `data-bash-demo`, den `App.tsx` erwartet).
+5. **Export:** „Export for Claude Code“ → Reiter „mockup-spec.json“ → „Download file“.
+
+Stolperstellen, alle in der Probe gesehen:
+
+- Mit eigenem Modell binden die Templates nach Namen und treffen daneben (`AC`, `PL` statt `Revenue AC`,
+  `Revenue PL`). Jede Rolle von Hand setzen. „Suggest fields“ bei der GuV nicht drücken, zwei Rollen wären falsch.
+- Im Dialog „Set up visual“ nicht mit Tab vom Titel zum Untertitel springen, die Eingabe geht verloren. Ins Feld klicken.
+- `Revenue FC` geht bei C03 nur als zweiter Bezug hinein und erzeugt die einzige Warnung im Export und im Import. Die
+  Zuordnung stimmt trotzdem. Wer die Warnung nicht zeigen will, lässt `Revenue FC` weg.
+- Bleiben die zwei Demo-Chips stehen, meldet der Import vier Hinweise mehr.
+- Der Export-Dialog spricht auch beim Ziel Fabric App vom PBIP-Weg. Nur den Reiter „mockup-spec.json“ zeigen.
+
+Kürzen, wenn die Zeit läuft: Titel und Untertitel weglassen (die Templates bringen englische Titel mit), `Revenue FC`
+weglassen.
+
+**Rückfall:** `.\demo.ps1 -Step spec -Rehearsed` nimmt den geprobten Export `spec\mockup-spec.json`. Bilder:
+`shots\1a` bis `1f`, Folie F1.
+
+### Schritt 2 · Spec (12:00 bis 15:00)
+
+```powershell
+.\demo.ps1 -Step spec
+```
+
+Das führt aus (im dwg-Ordner):
+
+```powershell
+node dwg.mjs mockup import --in "$env:USERPROFILE\Downloads\mockup-spec.json" --out $Spec --model $Model   # 2,4 bis 3,2 s
+node "…\demo\tools\finish.mjs" $Spec                                                                        # 0,2 s
+node dwg.mjs lint --spec $Spec                                                                              # 0,5 s
+node dwg.mjs check --spec $Spec --model $Model                                                              # 0,5 bis 0,8 s
+```
+
+Erwartet: `2 Seiten, 3 Kacheln, 2 Slicer`, ein Hinweis (Revenue FC), lint `0 Fehler, 0 Warnungen, 0 Hinweise`, check
+`0 Fehler, 2 Warnungen`. Die zwei Warnungen sind gewollt und ein guter Moment: `TIME_FILTER` sagt, dass
+`Period Status = Actual` fest in jeder Abfrage steht und in der App als Chip erscheint.
+
+**Die Ausgaben der dwg cli sind deutsch.** Für den englischen Stream einmal ansagen und die Zahlen vorlesen.
+
+`finish.mjs` ist der ehrliche Teil: sechs Dinge, die der Import heute nicht weiß. Datei kurz zeigen
+(`code …\demo\tools\finish.mjs`), sie ist kommentiert.
+
+| Nr | Was | Warum | Ohne es |
+| --- | --- | --- | --- |
+| 1 | `"lang": "en"` | Der Import liest `meta.lang` des Mockups nicht | App deutsch, Zahlen de-DE |
+| 2 | Slicer-Etikett „Jahr“ → „Year“ | Der Filterbereich hat kein Feld für das Etikett | deutsches Wort im Filter-Panel |
+| 3 | Seitenfilter Period Status = Actual, Statement = Income statement | Feste Seitenfilter kennt die MockupKitchen nicht | Plan über zwölf Monate gegen Ist über zehn; Bilanz und Cashflow in der GuV |
+| 4 | Acht Konto-Rollen der GuV, `sortBy` entfernt | Die MockupKitchen bindet Zeilen und Szenarien, nicht die Logikspalten | Kachel bricht ab bzw. rechnet ohne Vorzeichen-Trio |
+| 5 | `objects.colors` gelöscht | Der Import reicht die Farben als Text durch, das Visual erwartet eine andere Form | alle Abweichungen schwarz |
+| 6 | Einheiten, Titelzeilen, GuV auf Ebene 1 | Lesbarkeit im Stream | GuV mit rund 55 Zeilen in winziger Schrift |
+
+**Rückfall:** `Copy-Item spec\app-spec.json $Spec -Force` (die geprobte, fertige Spec). Bild `shots\2a`, Folie F2.
+
+### Schritt 3 · App-Seiten (15:00 bis 20:00)
+
+Erst nachsehen, dass Terminal 2 fertig ist („Scaffold ready“). Dann:
+
+```powershell
+.\demo.ps1 -Step pages -Live
+.\demo.ps1 -Step preview -Open
+```
+
+`pages` führt aus:
+
+```powershell
+npx rayfin connector add --type fabric-semanticmodel --name budapest --workspace-id $env:DATABASH_WS_ID --item-id $env:DATABASH_MODEL_ID --yes   # nicht gemessen
+node dwg.mjs app page --app $App --spec $Spec --connector budapest --model $Model                                                                # 0,5 bis 1,5 s
+Copy-Item tools\App.tsx "$App\packages\frontend\src\App.tsx" -Force
+```
+
+Zeigen: die Liste der geschriebenen Dateien, dann eine `.dax`-Datei
+(`code "$App\packages\frontend\src\dwg\pages\revenue.dax"`): So sieht die Abfrage aus, die die App an das
+Semantikmodell schickt. Und `App.tsx`: drei Zeilen, die zählen.
+
+`preview` rendert dieselben Seiten lokal mit Mini-DAX auf dem synthetischen Datensatz (kein Fabric), schreibt je Seite
+ein Bild nach `…\databash-live\preview\` und öffnet mit `-Open` die App unter `http://127.0.0.1:8765/index.html`. Dort
+zeigen: Region wählen, auf einen Balken klicken (Querfilter), Hell und Dunkel. Ende mit Enter im Terminal.
+Gemessen: 30 bis 45 s bis zum Bild.
+
+- `rayfin connector add` ist **nicht gemessen** und in dieser Form nicht geprobt (braucht die Fabric-Anmeldung). Am
+  17.11. wurde der Konnektor von Hand in `rayfin.yml` eingetragen. Bei der Generalprobe zuerst diesen Befehl prüfen.
+- Ohne `-Live` überspringt `pages` den Konnektor und sagt es.
+- **Rückfall:** Bilder `shots\3a` bis `3d`, Folie F3. Die Vorschau selbst braucht kein Netz.
+
+### Schritt 4 · Deploy (20:00 bis 26:00)
+
+```powershell
+.\demo.ps1 -Step deploy -Live
+```
+
+Das führt aus (im App-Ordner):
+
+```powershell
+npx rayfin up --workspace-id $env:DATABASH_WS_ID --item-name "Data Bash 2026 demo" --yes --json   # 1:01 min, legt das App-Item an
+npx rayfin up connector apply --name budapest                                                     # 0:21 min, „0 applied, 1 skipped“ ist normal
+npx rayfin up --workspace-id $env:DATABASH_WS_ID --item-name "Data Bash 2026 demo" --yes --json   # 0:46 min
+```
+
+Während es läuft (rund zwei bis vier Minuten): zurück ins Deck, Folie „Fabric App (Rayfin)“ oder die Kette, und
+erzählen, was gerade passiert. Der zweite Lauf ist nötig, sonst kennt die App online ihren Konnektor nicht.
+
+- Die Zeiten stammen vom 17.11.2026 (bestehendes Projekt, drei Seiten). Für ein ganz frisches Projekt sind sie
+  **nicht gemessen**; der erste lokale Build im frischen Projekt brauchte 1:38 min, der zweite 1:16 min. Mit sechs
+  Minuten ist der Schritt großzügig geplant.
+- `.\demo.ps1 -Step build` baut vorab lokal (`npm run build:fabric`). Auf der Bühne nur, wenn Zeit ist.
+- Ohne `-Live` deployt das Skript nichts und zeigt nur die drei Befehle.
+- **Rückfall:** Scheitert der Deploy (Kapazität, Anmeldung, Netz): Folie F4 mit den Befehlen und Zeiten, dazu die
+  lokale Vorschau aus Schritt 3, die noch offen ist. Wenn es eine Aufzeichnung der Generalprobe gibt: diese zeigen.
+
+### Schritt 5 · In Fabric, dann fabscan (26:00 bis 30:00)
+
+Die URL steht in der Ausgabe von `rayfin up`. App im Browser öffnen, anmelden (Fabric-SSO), dann: Seitenmenü,
+Region filtern, Querfilter auf einen Balken, Dunkelmodus, GuV aufklappen.
+
+```powershell
+.\demo.ps1 -Step scan
+```
+
+Erwartet (lokal gemessen am 1.12., 36 bis 42 s): keine Berechnung in der App, kein Lineage-Bruch, keine Abweichung zum
+Modell, sechs Hinweise (Modell ohne RLS, UI-Zustand im Browser-Speicher, ein Abruf mit berechneter Adresse; DAX zur
+Laufzeit, TREATAS, feste Filter sichtbar). Der Bericht ist deutsch: `fabscan-bericht\bericht.html`.
+
+- Wie lange die Anmeldung und der erste Abruf in der deployten App dauern, ist nicht gemessen. Bei der Generalprobe
+  notieren und die Zeit mit Erzählen überbrücken.
+- **Rückfall:** Folie F5.
+
+## Risiken und Rückfall auf einen Blick
+
+| Risiko | Wie wahrscheinlich | Was dann |
 | --- | --- | --- |
-| 0 | Vorbereitung, Rahmen der App kopieren | unter 1 s |
-| 1 | Templates | 0,7 s |
-| 2 | drei Kacheln mit `tile add`, Feinschliff | 1,8 s |
-| 3 | `lint` und `check` | 0,5 bis 0,6 s |
-| 4 | App-Seite erzeugen und im Browser-Test rendern | 9,0 bis 9,1 s |
-| 4b | dieselbe Seite live im Browser | rund 3 s |
-| 5 | PBIP erzeugen und zweifach prüfen | 5,6 bis 5,7 s |
-| 6 | Paritätstest Power BI gegen App | 9,4 bis 9,9 s |
-| | **gesamt ohne 4b** | **27,0 bis 27,7 s** |
+| Gerüst oder npm scheitert live (Netz, Registry) | mittel | Rückfall-App, `$env:DATABASH_WORK` umsetzen |
+| MockupKitchen dauert länger als zehn Minuten | mittel | Titel weglassen; ab 12:00 abbrechen und `-Rehearsed` nehmen |
+| Ordnerdialog oder Download verhält sich anders als geprobt | niedrig, aber ungeprüft | TMDL-Dateien statt Ordner wählen; Export per „Copy“ in eine Datei |
+| `rayfin connector add` verhält sich anders | ungeprüft | Konnektor-Block am Vorabend einmal erzeugen und als Datei bereitlegen |
+| Rayfin-Anmeldung abgelaufen | mittel | `npx rayfin login`, kostet eine Minute |
+| Kapazität gedrosselt, Fabric Apps in der Region gestört | niedrig | Folie F4, lokale Vorschau |
+| Deployte App lädt keine Daten | niedrig bis mittel, ungeprüft | Konnektor: zweites `rayfin up` gelaufen? Sonst Folie F3 |
+| `sortBy` auf `L1 Sort` gegen das echte Modell | ungeprüft | Der Feinschliff entfernt `sortBy`; die Reihenfolge kommt aus `sortOrder` |
 
-### Schritt 1 · Welche Templates gibt es?
+Empfehlung: am Vorabend eine Generalprobe **mit** Deploy in einen Wegwerf-Workspace und dabei den Bildschirm
+aufzeichnen. Das ist zugleich die Rückfall-Aufzeichnung und schließt die drei ungeprüften Punkte.
 
-```powershell
-node dwg.mjs templates --visual chartkitchen
-node dwg.mjs templates C03
-```
+## Was gemessen ist und was nicht
 
-Zeigt die 24 ChartKitchen-Templates nach Zweck mit ihren Pflichtrollen, dann C03 im Detail: Rollen (Pflicht,
-empfohlen, optional) und was das Template im Visual einstellt. Insgesamt gibt es 47 Templates (`node dwg.mjs templates`
-ohne Filter listet auch die 23 P&L-Templates). Botschaft: Ein Template ist eine bewährte Aussage, nicht nur ein
-Diagrammtyp.
+| Punkt | Stand | Wert |
+| --- | --- | --- |
+| `create-rayfin` | gemessen 1.12., ein Lauf | 3:56 min |
+| `npx -y npm@11 install` | gemessen 1.12., ein Lauf | 4:25 min |
+| Analytics-Paket | gemessen 1.12. | 0:26 min |
+| MockupKitchen, Klickweg | mit Browser-Skript gezählt, lokale Kopie von 0.12.1 | 85 Klicks, 22 Eingaben, Maschine 64 s |
+| MockupKitchen, Dauer mit Mensch | **nicht gemessen**, geschätzt | 6 bis 7 min ohne Reden |
+| `dwg mockup import`, `finish`, `lint`, `check` | gemessen 1.12., je drei Läufe | 2,4 bis 3,2 s · 0,2 s · 0,5 s · 0,5 bis 0,8 s |
+| `dwg app page` | gemessen 1.12. | 0,5 bis 1,5 s |
+| Lokale Vorschau | gemessen 1.12. | 30 bis 45 s, 23 von 23 Prüfungen der Probe grün |
+| Frisches Gerüst plus erzeugte Seiten: Typprüfung, Build | gemessen 1.12. | Typprüfung 0:32 bis 0:54 min, Build 1:38 min, danach 1:16 min, Bündel parsbar |
+| fabscan über die frische App | gemessen 1.12. | 36 bis 42 s, sechs Hinweise, nichts Kritisches |
+| `rayfin connector add` | **nicht gemessen** | braucht Fabric |
+| `rayfin up`, `connector apply`, `rayfin up` | gemessen 17.11. mit anderer App, **nicht für diese Demo** | 1:01 · 0:21 · 0:46 min |
+| Deployte App: Anmeldung, Daten, Querfilter | **nicht geprüft** | macht ein Mensch |
+| Echter Browser mit Ordnerdialog und Download | **nicht geprüft** | die Probe lief mit Playwright |
 
-### Schritt 2 · Drei Kacheln auf die Seite „Überblick“
+## Varianten
 
-Ausgangspunkt ist `spec\rahmen.json`: Name der App, Slicer Jahr (Vorgabe 2026) und Kanal, Fußtext, noch keine Seite.
-
-```powershell
-node dwg.mjs tile add --spec $Spec --new-page 'Überblick' --template C03 --model $Model --measure Umsatz --rect '327,123,774,438' --title 'Nettoumsatz in EUR' --description '…'
-node dwg.mjs tile add --spec $Spec --page 'Überblick' --template C13 --model $Model --measure Umsatz --rect '327,579,774,438'
-node dwg.mjs tile add --spec $Spec --page 'Überblick' --template C13 --model $Model --measure Umsatz --rect '327,579,774,438' --category Kalender.Monatsname --multiples Kunde.Kanal --forecast 'Fakten.Umsatz FC' --title 'Nettoumsatz in EUR je Kanal'
-node dwg.mjs tile add --spec $Spec --page 'Überblick' --template T04B --model $Model --rect '1119,123,774,894'
-node "$Demo\tools\feinschliff.mjs" $Spec
-```
-
-- **C03** Säulen mit ΔPY und ΔPY %, Forecast-Monate schraffiert. `tile add` zeigt je Rolle das gewählte Feld, die
-  Quelle („Vorschlag“ aus dem Modell oder „angegeben“) und die Alternativen.
-- **C13** Small Multiples je Kanal. Der erste Aufruf **bricht absichtlich ab** (Exit-Code 1): Kategorie und
-  Small-Multiples-Feld sind nicht eindeutig, dwg nennt Kandidaten statt zu raten. Der zweite Aufruf gibt sie an.
-- **T04B** GuV mit Plan-Wasserfall. dwg nimmt von selbst „GuV PL bis Ist“: Ist YTD gegen Plan Gesamtjahr zeigte sonst
-  rund −30 % auf jeder Zeile.
-- **Feinschliff** (`tools\feinschliff.mjs`) steht für das, was man sonst im Editor in der JSON macht: GuV in Mio. EUR
-  (`numbers.scaling`), Titelzeile mit Zeitraum, Kanäle in der Reihenfolge des Modells. `objects` in der Spec sind
-  genau die Einstellungen des Power-BI-Formatbereichs. Spec zeigen: `code $Spec`.
-
-Layout im Full-HD-Pixelraster (Inhalt x 327 bis 1893, y 123 bis 1017, Abstand 18): links oben C03, links unten C13,
-rechts über die ganze Höhe T04B.
-
-### Schritt 3 · Prüfen, bevor etwas erzeugt wird
-
-```powershell
-node dwg.mjs lint --spec $Spec
-node dwg.mjs check --spec $Spec --model $Model
-```
-
-`lint` prüft Pixelraster und Barrierefreiheit, `check` Aufbau, Rollen und Felder gegen das Modell (TMDL).
-Erwartet: lint 0 Fehler und 1 Warnung (Kontrast der Akzentfarbe 4,4:1 statt 4,5:1, gilt für alle Apps, bekannt),
-check „1 Seiten, 3 Kacheln, 0 Probleme, 0 Hinweise“.
-
-### Schritt 4 · Fabric-App-Seite erzeugen und rendern
-
-```powershell
-# Minimal-App: rayfin\rayfin.yml mit Konnektor "showcase", leere Hook-Datei (macht der Block selbst)
-node dwg.mjs app page --app $App --spec $Spec --connector showcase --model $Model
-Get-Content "$App\packages\frontend\src\dwg\pages\uberblick.dax" -Encoding UTF8 -TotalCount 26
-node app\test\showcase-e2e.mjs --spec $Spec --out "$Out\harness"
-```
-
-`app page` schreibt Adapter, `DwgShell`, die Seite und je Seite eine `.dax`-Datei mit allen Abfragen (zum Zeigen: so
-sieht die DAX aus, die die App an das Semantikmodell schickt, prüfbar in der DAX-Abfrageansicht). Dazu `fabscan.json`
-für den Governance-Scanner. Der Browser-Test bündelt den erzeugten Code mit einem Konnektor-Ersatz (Mini-DAX), rendert
-die Seite in Chromium mit 1920 × 1200 und prüft: alle Kacheln gerendert, keine Konsolenfehler, Erklärtext da, Δ in
-derselben Skala wie die Basis. Erwartet: `ok   Überblick · 3 Kacheln …` und „1/1 Seiten ohne Befund“.
-Bild: `Invoke-Item "$Out\harness\01-Überblick.png"`.
-
-### Schritt 4b · Dieselbe Seite live im Browser
-
-Startet `python -m http.server 8765` auf 127.0.0.1 im Bündel aus Schritt 4 und öffnet `http://127.0.0.1:8765/index.html`
-im Standardbrowser. Zum Zeigen: Kanal im Filter-Panel wählen, auf eine Säule klicken (Querfilter, neue Abfrage mit
-TREATAS), Hell / Dunkel umschalten, HD und Fließend. Danach Server beenden: `Stop-Process $Srv`.
-Beim Skriptlauf mit `-NoLive` entfällt der Schritt.
-
-### Schritt 5 · Derselbe Bericht als PBIP
-
-```powershell
-Copy-Item $Model $Pbip -Recurse -Force
-node dwg.mjs pbip new --out $Report --name 'Data Bash' --model "$Pbip\ZlatyLev Showcase.SemanticModel" --template 'examples\showcase\ZlatyLev Showcase.Report'
-node dwg.mjs pbip register --report $Report --pbiviz visuals\pbiviz\chartKitchenByDatenWG.1.58.0.0.pbiviz --pbiviz visuals\pbiviz\pnlByDatenWG.1.8.4.0.pbiviz
-node dwg.mjs pbip pages --report $Report --spec $Spec
-node dwg.mjs validate $Report
-pbir validate $Report --fields
-```
-
-Das Modell (TMDL, 97 KB) wird neben den Bericht kopiert, damit der PBIP-Ordner so aussieht wie im Git-Repo
-(Bericht + Modell, `definition.pbir` zeigt per `byPath` auf `../ZlatyLev Showcase.SemanticModel`). `register` trägt
-die Custom Visuals direkt aus der `.pbiviz` ein, ohne Desktop. `pages` schreibt Seite, Kacheln und die zwei Slicer
-aus derselben Spec. Erwartet: `ok   Data Bash.Report: 13 Dateien gegen Schema, 1 Seiten, 7 Visuals` (3 Kacheln,
-2 Slicer, Kopf und Fuß) und von pbir „Fields: 30 (model loaded)“, „Valid (2 info)“.
-
-In Power BI Desktop öffnen geht in dieser Demo nicht: das Showcase-Modell ist Direct Lake und braucht Fabric. Darum
-gibt es kein Desktop-Bild; der Paritätstest in Schritt 6 zeigt stattdessen die Kacheln so, wie Power BI sie dem
-Visual übergibt.
-
-### Schritt 6 · Paritätstest Power BI gegen App
-
-```powershell
-node pbip\test\parity.mjs --report $Report --spec $Spec
-node pbip\test\parity.mjs --app --report $Report --spec $Spec
-```
-
-Der erste Lauf liest das erzeugte PBIP und rendert jede Kachel so, wie Power BI sie übergibt (aktive Projektionen,
-Anzeigenamen, Formatstrings aus dem TMDL, Viewport abzüglich Container-Innenabstand). Der zweite rendert dieselben
-Kacheln unter App-Bedingungen aus der Spec. Geprüft werden die Fehlerbilder, die es im Dienst gab. Erwartet zweimal
-„ok  keine Befunde“. Bild: `Invoke-Item "$Dwg\pbip\test\out\parity\alle.png"`.
-
-## Ausblick: der Schritt nach Fabric (nur mit Freigabe)
-
-> **Nur mit Freigabe, nicht auf der Bühne ausführen.** Deploy macht ein Mensch mit Fabric-Anmeldung. Im Skript stehen
-> diese Zeilen nur als Kommentar.
-
-- **App:** `node dwg.mjs app page --app <echte Rayfin-App> --spec <Spec> --connector <Konnektor> --model <Modell>`,
-  Seite in `App.tsx` einbinden (`<DwgShell app={app} connection="<Konnektor>" />`), in der App `npm run build`, dann
-  `npx rayfin up`. Der Konnektor vom Typ `fabric-semanticmodel` muss auf das Modell im Workspace zeigen.
-- **Bericht:** Ordner `out\pbip` (Modell + Bericht) in ein Repo, das per Fabric-Git-Integration mit dem Workspace
-  verbunden ist, oder per Fabric CLI:
-  `fab import "<Workspace>.Workspace/ZlatyLev Showcase.SemanticModel" -i "<abs. Pfad>\ZlatyLev Showcase.SemanticModel" -f`,
-  danach `fab import "<Workspace>.Workspace/Data Bash.Report" -i "<abs. Pfad>\Data Bash.Report" -f`.
-  Private Custom Visuals brauchen im Tenant die Einstellung für SDK- bzw. Organisations-Visuals.
-
-## Wenn ein Schritt scheitert
-
-| Symptom | Was tun |
-| --- | --- |
-| `--rect „327“: erwartet x,y,Breite,Höhe` | In PowerShell `--rect` immer in Anführungszeichen: `'327,123,774,438'`. Ohne macht PowerShell aus den Kommas ein Array |
-| `Seite „Überblick“ fehlt in der Spec` | Der erste `tile add` ist gescheitert. Schritt 0 neu, dann Schritt 2 neu. Oder die geprobte Spec nehmen: `Copy-Item "$Demo\spec\databash.json" $Spec -Force` und mit Schritt 3 weiter |
-| Rote Zeile „Spec hat n statt 3 Kacheln“ | wie oben: geprobte Spec kopieren, weiter mit Schritt 3 |
-| Umlaute kaputt („Ãœberblick“) | Schritt 0 nicht gelaufen (`[Console]::OutputEncoding`) oder Skript ohne BOM gespeichert. Schritt 0 erneut einfügen |
-| C13 bricht ab mit „Pflichtrolle … ohne Feld“ | beim ersten C13-Aufruf **gewollt**; der zweite Aufruf mit `--category` und `--multiples` schreibt die Kachel |
-| Browser-Test hängt („Timeout 45000ms“) | Spec ohne Kacheln oder Chromium fehlt. Spec prüfen (Schritt 3), sonst `npx playwright install chromium` im dwg-Ordner (braucht Netz, also am Vorabend). Fallback: `shots\04-app-page.png` |
-| Paritätstest läuft minutenlang | passiert bei einem Bericht ohne Kacheln (Schritt 2 oder 5 gescheitert). Strg+C, Schritt 5 neu. Fallback: `shots\06-parity.txt` und `.png` |
-| Port 8765 belegt (Schritt 4b) | alten Server beenden: `Get-NetTCPConnection -LocalPort 8765 -State Listen \| % { Stop-Process -Id $_.OwningProcess }` |
-| `pbir` nicht gefunden oder meldet ein Update | Update-Hinweis ignorieren; ohne pbir überspringt das Skript die zweite Prüfung, `dwg validate` reicht |
-| Irgendetwas anderes | Bilder und Texte aus `shots\` zeigen (gleiche Reihenfolge wie die Schritte) |
+- **Kürzerer Slot:** Die acht Baustein-Folien im Deck tragen je ein Kennzeichen „DEMO 0“ bis „DEMO 5“. Statt erst alle
+  Bausteine zu zeigen und dann 30 Minuten Demo zu machen, lassen sich die Folien als Stationen der Demo nutzen: Folie,
+  Schritt, nächste Folie. Das spart rund acht Minuten.
+- **Aufzeichnung statt live:** dieselben Schritte, nur das Gerüst vorab. Schnittstellen sind die Zeitmarken oben.
+- **Derselbe Bericht in Power BI** (nicht Teil der 30 Minuten): `dwg pbip new`, `register`, `pages`, `validate` aus
+  derselben Spec. Ablauf im Archiv `archiv-2026-11-27\DEMO.md`, Schritt 5 und 6.
 
 ## Wo was liegt
 
 | Was | Pfad |
 | --- | --- |
-| Bühnenskript | `demo\demo.ps1` (UTF-8 mit BOM, PowerShell 5.1) |
-| Rahmen der App (Start) | `demo\spec\rahmen.json` |
-| Geprobte Spec (Ergebnis von Schritt 2, versioniert) | `demo\spec\databash.json` |
-| Feinschliff | `demo\tools\feinschliff.mjs` |
-| Erzeugte Spec beim Lauf | `demo\out\databash.json` |
-| Minimal-App mit erzeugter Seite | `demo\out\app\packages\frontend\src\dwg\` (Seite `pages\uberblick.ts`, Abfragen `pages\uberblick.dax`, Rahmen `apps\data-bash-2026.ts`), `demo\out\app\fabscan.json` |
-| Browser-Test (Bündel, Screenshot) | `demo\out\harness\harness\` (für 4b), `demo\out\harness\01-Überblick.png` |
-| PBIP | `demo\out\pbip\Data Bash.Report` und `demo\out\pbip\ZlatyLev Showcase.SemanticModel` |
-| Paritätstest-Bild | `PnL Demo\dwg-cli-databash\pbip\test\out\parity\alle.png` |
-| Fallback | `demo\shots\` (siehe unten) |
-
-`demo\out\` wird bei jedem Lauf neu erzeugt und ist per `demo\.gitignore` ausgenommen.
-
-### Fallback-Dateien in `shots\`
-
-| Datei | Inhalt |
-| --- | --- |
-| `01-templates.txt` | Ausgabe Schritt 1 |
-| `02-tile-add.txt` | Ausgabe Schritt 2 mit dem gewollten C13-Abbruch und dem Feinschliff |
-| `03-lint-check.txt` | Ausgabe Schritt 3 |
-| `04-app-page.txt` | `app page`, Auszug der `.dax`-Datei, Browser-Test |
-| `04-app-page.png` | gerenderte App-Seite, 1920 × 1200, hell |
-| `04-app-page-dunkel.png` | dieselbe Seite im Dunkelmodus |
-| `05-pbip.txt` | PBIP erzeugen, `dwg validate`, `pbir validate --fields` |
-| `06-parity.txt` | beide Paritätsläufe |
-| `06-parity.png` | die drei Kacheln so, wie Power BI sie übergibt |
-
-Pfade in den Textdateien sind gekürzt (`<demo>`, `<dwg>`). Alle Zahlen sind synthetische Demodaten.
+| Bühnenskript | `demo\demo.ps1` (UTF-8 mit BOM, PowerShell 5.1, ein Block je Schritt) |
+| Feinschliff nach dem Import | `demo\tools\finish.mjs` |
+| Lokale Vorschau | `demo\tools\preview.mjs` |
+| `App.tsx` für das frische Projekt | `demo\tools\App.tsx` |
+| Geprobter Export und geprobte Spec | `demo\spec\mockup-spec.json`, `demo\spec\app-spec.json` |
+| Rückfallbilder | `demo\shots\` (1a bis 1f MockupKitchen, 2a Export, 3a bis 3d App-Seiten hell und dunkel) |
+| Befunde der Probe im Einzelnen | `demo\PROBE.md` |
+| Arbeitsordner beim Lauf | `%USERPROFILE%\Desktop\fabric-apps\databash-live\` (Projekt `databash-demo`, `app-spec.json`, `preview\`) |
+| Stand des deutschen Vortrags (lokaler Live-Build, 27.11.) | `demo\archiv-2026-11-27\` |
