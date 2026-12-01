@@ -5,3 +5,4 @@ export/*.pdf
 demo/probe/
 export/check/
 demo/archiv-2026-11-27/out/
+demo/local.env.ps1

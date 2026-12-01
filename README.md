@@ -16,7 +16,9 @@ Folien und Material zum Vortrag, deutsche Fassung vom 27.11.2026.
   overflow per slide.
 - **Demo:** `demo/DEMO.md` is the run sheet for the 30-minute live demo (MockupKitchen → export → dwg cli → deployed
   Fabric App), `demo/demo.ps1` the commands block by block, `demo/spec/` the rehearsed files, `demo/shots/` the
-  fallback pictures per step. `demo/archiv-2026-11-27/` keeps the local live build of the German talk.
+  fallback pictures per step. `demo/GENERALPROBE.md` and
+  `demo/generalprobe.ps1` prepare the dress rehearsal with deploy into a throwaway workspace.
+  `demo/archiv-2026-11-27/` keeps the local live build of the German talk.
 - **Local preview / lokale Vorschau:** `.claude/launch.json` has the entry `databash-2026` (port 8826).
 
 Used: [dwg cli](https://github.com/Losveratos/dwg-cli), ChartKitchen 1.61 and P&L Statement 1.11 byDatenWG,

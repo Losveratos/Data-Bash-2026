@@ -1,6 +1,6 @@
 > Befunde der lokalen Probe vom 1.12.2026 (Browser-Skript gegen MockupKitchen 0.12.1, dwg cli bb8d188, ohne Fabric).
 > Der Arbeitsordner `<probe>` mit Skripten, Zwischenständen und allen Bildern liegt nur lokal (`demo\probe`, nicht im
-> Repository). Was daraus ins Drehbuch ging: `DEMO.md`, `toolsinish.mjs`, `tools\preview.mjs`, `spec\`, `shots\`.
+> Repository). Was daraus ins Drehbuch ging: `DEMO.md`, `tools\finish.mjs`, `tools\preview.mjs`, `spec\`, `shots\`.
 
 # Data Bash 5.12.2026 · Probe des Demo-Wegs MockupKitchen → dwg → App-Seite (lokal, ohne Fabric)
 

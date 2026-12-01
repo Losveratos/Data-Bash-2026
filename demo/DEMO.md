@@ -74,13 +74,14 @@ nichts.
 | MockupKitchen | datenwgknowledgekitchen.com/mockup-kitchen.html offen, Sprache English, Schalter „IBCS-inspired Templates“ schon einmal eingeschaltet | Version 0.12.1 oben links |
 | Arbeitsordner | `%USERPROFILE%\Desktop\fabric-apps\databash-live` leer, vor allem kein Unterordner `databash-demo` | Anderer Ort: `$env:DATABASH_WORK` |
 | IDs | `$env:DATABASH_WS_ID` (Ziel-Workspace) und `$env:DATABASH_MODEL_ID` (Semantikmodell) in beiden Terminals gesetzt | Suchen: `npx rayfin connector search "Budapest BI Forum" --type fabric-semanticmodel --all-workspaces --json`. Die IDs gehören nicht ins Repo |
-| Rayfin-Anmeldung | `npx rayfin login` kurz vor dem Slot, `npx rayfin login status` | Am 17.11. zeigte `login status` noch anderthalb Stunden Restlaufzeit. Wie lange eine Anmeldung insgesamt hält, ist nicht gemessen |
+| Rayfin-Anmeldung | `npx rayfin login` kurz vor dem Slot, `npx rayfin login status` | `login status` zeigt „Signed in“ und die Ablaufzeit („Expires“). Am 17.11. und am 1.12. waren es jeweils rund anderthalb Stunden Restlaufzeit: neu anmelden, wenn weniger als 30 Minuten bleiben |
 | Fabric im Browser | Workspace offen, angemeldet mit dem Konto, das auch `rayfin login` nutzt | Modell „Budapest BI Forum“ sichtbar |
 | Tenant und Kapazität | Schalter „Fabric Apps (preview)“ und „Semantic Model Execute Queries REST API“, Region mit Fabric Apps, Kapazität nicht gedrosselt | Am 17.11. lief es in North Europe. F2 drosselt schnell (429, „capacity exhausted“) |
 | fabscan | `pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"` | `fabscan --version` 0.6.2 oder neuer. Auf dem Demo-Laptop war es am 1.12. nicht installiert |
-| Rückfall-App | zweiter Ordner mit fertigem Gerüst (Schritt 0 am Vorabend einmal ganz laufen lassen, Ordner umbenennen) | Falls das Gerüst live nicht rechtzeitig fertig wird |
+| Rückfall-App | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo` (am 1.12. mit Schritt 0 angelegt; fertig, wenn `packages\frontend\src\hooks\use-semantic-model-query.ts` existiert) | Falls das Gerüst live nicht rechtzeitig fertig wird: `$env:DATABASH_WORK` auf den Ordner `databash-rueckfall` setzen |
 | Download-Ordner | keine alte `mockup-spec.json` in `Downloads` | Sonst heißt der Export `mockup-spec (1).json` |
 | Zwei Terminals | Windows Terminal, Schrift groß, beide in `…\Data Bash 2026\demo` | Terminal 2 nur für Schritt 0 |
+| Rechner ruhig | alle anderen Claude-Sitzungen, Builds und `npm`-Läufe beenden | Am 1.12. brauchte `npm install` allein 4:25 min, mit drei parallelen npm-Läufen anderer Sitzungen über 13 min |
 
 ## Ablauf mit Zeitmarken
 
@@ -266,6 +267,7 @@ Laufzeit, TREATAS, feste Filter sichtbar). Der Bericht ist deutsch: `fabscan-ber
 | Risiko | Wie wahrscheinlich | Was dann |
 | --- | --- | --- |
 | Gerüst oder npm scheitert live (Netz, Registry) | mittel | Rückfall-App, `$env:DATABASH_WORK` umsetzen |
+| Gerüst wird nicht rechtzeitig fertig (Rechner unter Last) | mittel, am 1.12. gesehen | Gerüst schon bei Baustein 6 starten; sonst Rückfall-App |
 | MockupKitchen dauert länger als zehn Minuten | mittel | Titel weglassen; ab 12:00 abbrechen und `-Rehearsed` nehmen |
 | Ordnerdialog oder Download verhält sich anders als geprobt | niedrig, aber ungeprüft | TMDL-Dateien statt Ordner wählen; Export per „Copy“ in eine Datei |
 | `rayfin connector add` verhält sich anders | ungeprüft | Konnektor-Block am Vorabend einmal erzeugen und als Datei bereitlegen |
@@ -274,8 +276,9 @@ Laufzeit, TREATAS, feste Filter sichtbar). Der Bericht ist deutsch: `fabscan-ber
 | Deployte App lädt keine Daten | niedrig bis mittel, ungeprüft | Konnektor: zweites `rayfin up` gelaufen? Sonst Folie F3 |
 | `sortBy` auf `L1 Sort` gegen das echte Modell | ungeprüft | Der Feinschliff entfernt `sortBy`; die Reihenfolge kommt aus `sortOrder` |
 
-Empfehlung: am Vorabend eine Generalprobe **mit** Deploy in einen Wegwerf-Workspace und dabei den Bildschirm
-aufzeichnen. Das ist zugleich die Rückfall-Aufzeichnung und schließt die drei ungeprüften Punkte.
+Empfehlung: vor Samstag eine Generalprobe **mit** Deploy in einen Wegwerf-Workspace und dabei den Bildschirm
+aufzeichnen. Das ist zugleich die Rückfall-Aufzeichnung und schließt die ungeprüften Punkte. Vorbereitet ist sie:
+`GENERALPROBE.md` (Ablaufzettel) und `generalprobe.ps1` (Vorprüfung, Workspace, Lauf mit Zeitmessung, Aufräumen).
 
 ## Was gemessen ist und was nicht
 
@@ -310,6 +313,8 @@ aufzeichnen. Das ist zugleich die Rückfall-Aufzeichnung und schließt die drei 
 | Was | Pfad |
 | --- | --- |
 | Bühnenskript | `demo\demo.ps1` (UTF-8 mit BOM, PowerShell 5.1, ein Block je Schritt) |
+| Generalprobe mit Deploy | `demo\GENERALPROBE.md`, `demo\generalprobe.ps1`; IDs lokal in `demo\local.env.ps1` (nicht im Git) |
+| Rückfall-Gerüst | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo` (lokal, frisches Projekt mit Paketen) |
 | Feinschliff nach dem Import | `demo\tools\finish.mjs` |
 | Lokale Vorschau | `demo\tools\preview.mjs` |
 | `App.tsx` für das frische Projekt | `demo\tools\App.tsx` |

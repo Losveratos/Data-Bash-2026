@@ -34,7 +34,7 @@ $AppName   = 'databash-demo'
 $App       = Join-Path $Work $AppName
 $Spec      = Join-Path $Work 'app-spec.json'
 $Connector = 'budapest'
-$Item      = 'Data Bash 2026 demo'
+$Item      = if ($env:DATABASH_ITEM) { $env:DATABASH_ITEM } else { 'Data Bash 2026 demo' }
 $WsId      = $env:DATABASH_WS_ID
 $ModelId   = $env:DATABASH_MODEL_ID
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -69,7 +69,6 @@ switch ($Step) {
             @('dwg cli',                (Test-Path (Join-Path $Dwg 'dwg.mjs')),                      $Dwg),
             @('dwg packages (npm ci)',  (Test-Path (Join-Path $Dwg 'node_modules\playwright')),      'node install.mjs in the dwg folder'),
             @('model as TMDL',          (Test-Path (Join-Path $Model 'definition\tables')),          $Model),
-            @('work folder',            (Test-Path $Work),                                           $Work),
             @('app folder is empty',    (-not (Test-Path $App)),                                     "$App (must not exist before step scaffold)"),
             @('rehearsed files',        (Test-Path (Join-Path $Demo 'spec\app-spec.json')),          'demo\spec'),
             @('workspace id',           [bool]$WsId,                                                 '$env:DATABASH_WS_ID'),
