@@ -1,4 +1,4 @@
-# Generalprobe mit Deploy · vor dem 5.12.2026
+# Generalprobe mit Deploy · Freitag, 4.12.2026
 
 **Wozu:** Die lokale Probe vom 1.12. hat alles bis zum Build geprüft. Offen sind genau die Schritte, die Fabric
 brauchen: `rayfin connector add`, `rayfin up` für ein frisches Projekt, die deployte App mit Anmeldung, Daten und
@@ -20,7 +20,7 @@ Dauer: rund 25 Minuten bei ruhigem Rechner, davon 9 Minuten Warten auf das Gerü
 | Skript | `demo\generalprobe.ps1` mit fünf Phasen: `preflight` (liest nur), `workspace` (legt nur an, was fehlt), `run`, `tidy`, `cleanup` (zeigt nur Hinweise) |
 | Fabric CLI | `fab` ist angemeldet |
 | Rayfin | angemeldet (`npx rayfin login status` zeigt „Signed in“ und die Ablaufzeit); vor Phase `run` neu prüfen |
-| Modell | „Budapest BI Forum“ im gleichnamigen Workspace, ebenfalls auf der Trial-Kapazität. Es liegt also **nicht** im Demo-Workspace; der Konnektor der App zeigt hinüber. **Nicht geprüft:** ein Konnektor über die Workspace-Grenze (am 17.11. lagen App und Modell im selben Workspace). Offene Frage an Michael: Modell in den Demo-Workspace kopieren? |
+| Modell | „Budapest BI Forum“ liegt heute im gleichnamigen Workspace. Michaels Entscheidung vom 1.12.: Es kommt auch in den Demo-Workspace. Das geht **nicht** per Kopie im Dienst: Es ist ein Import-Modell, dessen Daten aus lokalen CSV-Dateien über ein Gateway kommen; eine Kopie der Definition (`fab cp`) käme ohne Daten an. Der Weg ist das Veröffentlichen aus Power BI Desktop, siehe Ablauf, Schritt 1 |
 | IDs | `demo\local.env.ps1` (nicht im Git) mit Workspace-ID, Modell-ID, Item-Namen und Arbeitsordner |
 | Rückfall-Gerüst | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo`, angelegt am 1.12. mit `demo.ps1 -Step scaffold` (der erste Lauf dieses Schritts unter PowerShell, er lief durch). Frisches Rayfin-Projekt mit Paketen und Analytics-Paket, ohne Konnektor und ohne Seiten. Bleibt bis nach dem Vortrag stehen |
 | Geprobte Dateien | `demo\spec\mockup-spec.json` (Export) und `demo\spec\app-spec.json` (fertige Spec) |
@@ -43,12 +43,24 @@ weiteres Item an, das nach der App heißt (im Workspace „Budapest BI Forum“ 
 Zwei Terminals in `…\Data Bash 2026\demo`. Rechner ruhig (andere Sitzungen und npm-Läufe beenden).
 Bildschirmaufzeichnung starten, bevor Phase `run` beginnt.
 
+**1 · Modell in den Demo-Workspace (einmalig, vor der Probe):** `%USERPROFILE%\Desktop\PnL Demo\Budapest BI Forum.pbip`
+in Power BI Desktop öffnen, „Veröffentlichen“, Workspace „DEMO DATA BASH 2026“. Das lokale Projekt trägt die Daten
+(Stand 17.11.2026) und bringt Modell und Bericht mit. Danach im Workspace nachsehen: Semantikmodell und Bericht
+„Budapest BI Forum“ sind da, der Bericht zeigt Zahlen. Eine Aktualisierung im Dienst ist nicht nötig und ginge nur
+über das Gateway.
+
+**2 · Vorprüfung:**
+
 ```powershell
 .\generalprobe.ps1 -Phase preflight
 ```
 
-Liest nur. Erwartet: lokale Punkte ok (fabscan darf noch fehlen), `fab` angemeldet, Modell gefunden, Workspace und
-Ordner vorhanden.
+Liest nur. Erwartet: lokale Punkte ok (fabscan darf noch fehlen), `fab` angemeldet, Workspace und Ordner vorhanden,
+und **„model 'Budapest BI Forum' found in 'DEMO DATA BASH 2026'“**. Die Vorprüfung sucht das Modell zuerst im
+Demo-Workspace und schreibt dessen ID nach `local.env.ps1`; steht dort noch „found in 'Budapest BI Forum'“, ist
+Schritt 1 nicht angekommen.
+
+**3 · Lauf:**
 
 ```powershell
 npx rayfin login            # in einem Rayfin-Projekt, zum Beispiel im Rückfall-Gerüst
@@ -67,8 +79,10 @@ einen Fehler, hält das Skript an.
 - `-DryRun` testet nur das Skript selbst und schickt nichts nach Fabric: Es läuft bis zum Schritt `pages` und hält
   dort an, weil ohne Fabric kein Konnektor entsteht. So geprüft am 1.12.2026.
 
-Danach von Hand, mit Blick auf die Uhr: die URL aus der Ausgabe von `rayfin up` öffnen, anmelden, Region wählen, auf
+**4 · App von Hand prüfen**, mit Blick auf die Uhr: die URL aus der Ausgabe von `rayfin up` öffnen, anmelden, Region wählen, auf
 einen Balken klicken, Dunkelmodus, GuV aufklappen.
+
+**5 · Aufräumen in den Ordner:**
 
 ```powershell
 .\generalprobe.ps1 -Phase tidy
@@ -103,7 +117,7 @@ der Probe wieder entfernen lassen, falls sie am Samstag nicht im Ordner stehen s
 | fabscan über das deployte Projekt | 36 bis 42 s, sechs Hinweise | |
 | App läuft nach `tidy` (im Ordner „Probe“) weiter | nicht geprüft | |
 | Welche Items die Probe angelegt hat (Namen, Typen) | App plus Konnektor-Item, vermutet | |
-| Konnektor auf ein Modell in einem anderen Workspace liefert Daten | nicht geprüft | |
+| Modell nach dem Veröffentlichen im Demo-Workspace, Bericht zeigt Zahlen | nicht geprüft | |
 
 ## Wenn etwas scheitert
 

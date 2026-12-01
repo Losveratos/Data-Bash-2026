@@ -69,7 +69,7 @@ nichts.
 | Was | Wie | Erwartet |
 | --- | --- | --- |
 | Node, npm, Python | `node --version`, `python --version` | Node 22, Python 3 (gemessen mit Node 22.16, npm 10.9, Python 3.13) |
-| dwg cli | Worktree `%USERPROFILE%\Desktop\PnL Demo\dwg-cli-databash-1205` auf `origin/main` bb8d188, `npm ci` gelaufen | ChartKitchen 1.61.0.0, P&L 1.11.0.0. Nicht löschen. Anderer Ort: `$env:DWG_CLI` |
+| dwg cli | Worktree `%USERPROFILE%\Desktop\PnL Demo\dwg-cli-databash-1205` auf `origin/main`, `npm ci` gelaufen. Stand 1.12.: bb8d188. Sobald der Commit `303bbe3` (Import: Sprache, Farben, Slicer-Etikett) in `main` ist: dort `git fetch origin` und `git checkout --detach origin/main`; neue Pakete braucht es nicht | ChartKitchen 1.61.0.0, P&L 1.11.0.0. Nicht löschen. Anderer Ort: `$env:DWG_CLI`. Die Demo läuft mit beiden Ständen (geprüft 1.12.) |
 | Modell als TMDL | Ordner `…\PnL ChartkitchenDemoKit.SemanticModel\definition` griffbereit (für die MockupKitchen) | 12 Tabellen, 92 Measures |
 | MockupKitchen | datenwgknowledgekitchen.com/mockup-kitchen.html offen, Sprache English, Schalter „IBCS-inspired Templates“ schon einmal eingeschaltet | Version 0.12.1 oben links |
 | Arbeitsordner | `%USERPROFILE%\Desktop\fabric-apps\databash-live` leer, vor allem kein Unterordner `databash-demo` | Anderer Ort: `$env:DATABASH_WORK` |
@@ -177,17 +177,22 @@ Erwartet: `2 Seiten, 3 Kacheln, 2 Slicer`, ein Hinweis (Revenue FC), lint `0 Feh
 
 **Die Ausgaben der dwg cli sind deutsch.** Für den englischen Stream einmal ansagen und die Zahlen vorlesen.
 
-`finish.mjs` ist der ehrliche Teil: sechs Dinge, die der Import heute nicht weiß. Datei kurz zeigen
-(`code …\demo\tools\finish.mjs`), sie ist kommentiert.
+`finish.mjs` ist der ehrliche Teil: die Dinge, die der Import nicht weiß. Datei kurz zeigen
+(`code …\demo\tools\finish.mjs`), sie ist kommentiert. Das Skript arbeitet mit beiden dwg-Ständen und sagt an, was
+der Import schon erledigt hat. Geprüft am 1.12.2026: Mit dwg `bb8d188` und mit dem Commit `303bbe3` kommt nach
+`finish.mjs` exakt dieselbe Spec heraus wie die geprobte `spec\app-spec.json`.
 
-| Nr | Was | Warum | Ohne es |
-| --- | --- | --- | --- |
-| 1 | `"lang": "en"` | Der Import liest `meta.lang` des Mockups nicht | App deutsch, Zahlen de-DE |
-| 2 | Slicer-Etikett „Jahr“ → „Year“ | Der Filterbereich hat kein Feld für das Etikett | deutsches Wort im Filter-Panel |
-| 3 | Seitenfilter Period Status = Actual, Statement = Income statement | Feste Seitenfilter kennt die MockupKitchen nicht | Plan über zwölf Monate gegen Ist über zehn; Bilanz und Cashflow in der GuV |
-| 4 | Acht Konto-Rollen der GuV, `sortBy` entfernt | Die MockupKitchen bindet Zeilen und Szenarien, nicht die Logikspalten | Kachel bricht ab bzw. rechnet ohne Vorzeichen-Trio |
-| 5 | `objects.colors` gelöscht | Der Import reicht die Farben als Text durch, das Visual erwartet eine andere Form | alle Abweichungen schwarz |
-| 6 | Einheiten, Titelzeilen, GuV auf Ebene 1 | Lesbarkeit im Stream | GuV mit rund 55 Zeilen in winziger Schrift |
+| Nr | Was | Warum | Ohne es | Ab dwg `303bbe3` |
+| --- | --- | --- | --- | --- |
+| 1 | `"lang": "en"` | Der Import las `meta.lang` des Mockups nicht | App deutsch, Zahlen de-DE | macht der Import selbst |
+| 2 | Slicer-Etikett „Jahr“ → „Year“ | Der Filterbereich hat kein Feld für das Etikett | deutsches Wort im Filter-Panel | bleibt; entfällt nur, wenn in der MockupKitchen am Feld ein Alias steht (Feld-Steckbrief, „Called by the business“). Der Import nennt die Slicer ohne Alias in einem Hinweis |
+| 3 | Seitenfilter Period Status = Actual, Statement = Income statement | Feste Seitenfilter kennt die MockupKitchen nicht | Plan über zwölf Monate gegen Ist über zehn; Bilanz und Cashflow in der GuV | bleibt |
+| 4 | Acht Konto-Rollen der GuV, `sortBy` entfernt | Die MockupKitchen bindet Zeilen und Szenarien, nicht die Logikspalten | Kachel bricht ab bzw. rechnet ohne Vorzeichen-Trio | bleibt |
+| 5 | Abweichungsfarben aus `objects.colors` entfernt | Der Import reichte die Farben als Text durch, das Visual erwartet eine andere Form | alle Abweichungen schwarz | macht der Import selbst |
+| 6 | Einheiten, Titelzeilen, GuV auf Ebene 1 | Lesbarkeit im Stream | GuV mit rund 55 Zeilen in winziger Schrift | bleibt |
+
+Mit dem neuen Stand zeigt der Import zwei Hinweise statt einem (dazu kommt der zu den Slicer-Etiketten), und
+`finish.mjs` meldet vier Schritte plus „already done by dwg mockup import: language, variance colours“.
 
 **Rückfall:** `Copy-Item spec\app-spec.json $Spec -Force` (die geprobte, fertige Spec). Bild `shots\2a`, Folie F2.
 

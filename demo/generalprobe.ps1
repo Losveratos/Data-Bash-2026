@@ -64,9 +64,12 @@ switch ($Phase) {
         say '      not checked here. Right before phase run, inside a Rayfin project: npx rayfin login status' 'Gray'
         say '      It shows "Signed in" and when the sign-in expires. Sign in again if less than 30 minutes are left.' 'Gray'
         say '--- model' 'Cyan'
-        $msId = fab-value get "$ModelWorkspace.Workspace" -q id
-        $mId  = fab-value get "$ModelWorkspace.Workspace/$ModelName.SemanticModel" -q id
-        if ($msId -and $mId) { say "ok    model '$ModelName' found in '$ModelWorkspace'" } else { say "MISS  model '$ModelName' in '$ModelWorkspace'" 'Yellow' }
+        # the model in the demo workspace wins (published there from Power BI Desktop), otherwise the original workspace
+        $mWs = $TargetWorkspace
+        $mId = fab-value get "$TargetWorkspace.Workspace/$ModelName.SemanticModel" -q id
+        if (-not $mId) { $mWs = $ModelWorkspace; $mId = fab-value get "$ModelWorkspace.Workspace/$ModelName.SemanticModel" -q id }
+        if ($mId) { say "ok    model '$ModelName' found in '$mWs'" } else { say "MISS  model '$ModelName' in '$TargetWorkspace' and in '$ModelWorkspace'" 'Yellow' }
+        if ($mId -and $mWs -ne $TargetWorkspace) { say "      It is not in '$TargetWorkspace' yet: publish Budapest BI Forum.pbip from Power BI Desktop into it, then run preflight again." 'Gray' }
         say '--- target workspace' 'Cyan'
         $wsId = fab-value get "$TargetWorkspace.Workspace" -q id
         if ($wsId) { say "ok    '$TargetWorkspace' exists" } else { say "      '$TargetWorkspace' does not exist yet: phase workspace creates it" 'Gray' }
@@ -76,7 +79,7 @@ switch ($Phase) {
         # local file with the ids, for both terminals:  . .\local.env.ps1
         $lines = @(
             '# local only, not in Git. Load in every terminal of the demo:   . .\local.env.ps1',
-            "`$env:DATABASH_MODEL_ID = '$mId'",
+            "`$env:DATABASH_MODEL_ID = '$mId'      # model '$ModelName' in workspace '$mWs'",
             "`$env:DATABASH_WS_ID    = '$wsId'      # target workspace '$TargetWorkspace' (empty until it exists)",
             "`$env:DATABASH_ITEM     = '$Item'",
             "`$env:DATABASH_WORK     = '$Work'"
