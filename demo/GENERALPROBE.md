@@ -20,7 +20,7 @@ Dauer: rund 25 Minuten bei ruhigem Rechner, davon 9 Minuten Warten auf das Gerü
 | Skript | `demo\generalprobe.ps1` mit fünf Phasen: `preflight` (liest nur), `workspace` (legt nur an, was fehlt), `run`, `tidy`, `cleanup` (zeigt nur Hinweise) |
 | Fabric CLI | `fab` ist angemeldet |
 | Rayfin | angemeldet (`npx rayfin login status` zeigt „Signed in“ und die Ablaufzeit); vor Phase `run` neu prüfen |
-| Modell | „Budapest BI Forum“ liegt heute im gleichnamigen Workspace. Michaels Entscheidung vom 1.12.: Es kommt auch in den Demo-Workspace. Das geht **nicht** per Kopie im Dienst: Es ist ein Import-Modell, dessen Daten aus lokalen CSV-Dateien über ein Gateway kommen; eine Kopie der Definition (`fab cp`) käme ohne Daten an. Der Weg ist das Veröffentlichen aus Power BI Desktop, siehe Ablauf, Schritt 1 |
+| Modell | „Budapest BI Forum“ liegt seit 1.12.2026 auch im Workspace „DEMO DATA BASH 2026“, mit Daten. Per DAX gegen das Original geprüft: Zeilenzahlen aller acht Tabellen, Kennzahlen 2026, Umsatz je Gesellschaft und je Monat, GuV je Ebene 1 sind gleich. Das Original im Workspace „Budapest BI Forum“ ist unverändert |
 | IDs | `demo\local.env.ps1` (nicht im Git) mit Workspace-ID, Modell-ID, Item-Namen und Arbeitsordner |
 | Rückfall-Gerüst | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo`, angelegt am 1.12. mit `demo.ps1 -Step scaffold` (der erste Lauf dieses Schritts unter PowerShell, er lief durch). Frisches Rayfin-Projekt mit Paketen und Analytics-Paket, ohne Konnektor und ohne Seiten. Bleibt bis nach dem Vortrag stehen |
 | Geprobte Dateien | `demo\spec\mockup-spec.json` (Export) und `demo\spec\app-spec.json` (fertige Spec) |
@@ -43,11 +43,8 @@ weiteres Item an, das nach der App heißt (im Workspace „Budapest BI Forum“ 
 Zwei Terminals in `…\Data Bash 2026\demo`. Rechner ruhig (andere Sitzungen und npm-Läufe beenden).
 Bildschirmaufzeichnung starten, bevor Phase `run` beginnt.
 
-**1 · Modell in den Demo-Workspace (einmalig, vor der Probe):** `%USERPROFILE%\Desktop\PnL Demo\Budapest BI Forum.pbip`
-in Power BI Desktop öffnen, „Veröffentlichen“, Workspace „DEMO DATA BASH 2026“. Das lokale Projekt trägt die Daten
-(Stand 17.11.2026) und bringt Modell und Bericht mit. Danach im Workspace nachsehen: Semantikmodell und Bericht
-„Budapest BI Forum“ sind da, der Bericht zeigt Zahlen. Eine Aktualisierung im Dienst ist nicht nötig und ginge nur
-über das Gateway.
+**1 · Modell im Demo-Workspace: erledigt am 1.12.2026.** Nichts zu tun, nur einmal im Workspace ansehen. Wie es
+dorthin kam, steht unten im Abschnitt „Das Modell im Demo-Workspace“.
 
 **2 · Vorprüfung:**
 
@@ -57,8 +54,7 @@ in Power BI Desktop öffnen, „Veröffentlichen“, Workspace „DEMO DATA BASH
 
 Liest nur. Erwartet: lokale Punkte ok (fabscan darf noch fehlen), `fab` angemeldet, Workspace und Ordner vorhanden,
 und **„model 'Budapest BI Forum' found in 'DEMO DATA BASH 2026'“**. Die Vorprüfung sucht das Modell zuerst im
-Demo-Workspace und schreibt dessen ID nach `local.env.ps1`; steht dort noch „found in 'Budapest BI Forum'“, ist
-Schritt 1 nicht angekommen.
+Demo-Workspace und schreibt dessen ID nach `local.env.ps1`.
 
 **3 · Lauf:**
 
@@ -100,6 +96,30 @@ oberste Ebene ziehen und es mir sagen.
 Führt nichts aus. Der Workspace bleibt, er ist der Workspace des Vortrags. Die Phase zeigt nur, wie sich die Items
 der Probe wieder entfernen lassen, falls sie am Samstag nicht im Ordner stehen sollen.
 
+## Das Modell im Demo-Workspace
+
+Kopiert am 1.12.2026 mit `fab cp` aus dem Workspace „Budapest BI Forum“. Eine solche Kopie überträgt nur die
+Definition, nicht die Daten (`fab` sagt es selbst: „copied without … its data“; die Kopie lieferte leere Werte). Eine
+Aktualisierung im Dienst ging nicht: Das Modell liest lokale CSV-Dateien, für das Konto ist kein Gateway sichtbar, und
+der Ordner aus der Definition existiert lokal nicht mehr.
+
+Darum sind die acht CSV-Dateien jetzt **in den Abfragen der Kopie eingebettet** (wie „Daten eingeben“ in Power BI
+Desktop: Base64 plus Deflate). `tools\embed-model-data.py` ersetzt je Tabelle nur die Stelle
+`File.Contents(DemoPfad & "<datei>.csv")` durch die Bytes derselben Datei aus `PnL Demo\demoData\demokit`; alle weiteren
+Schritte der Abfragen, alle Spalten, Beziehungen und die 92 Measures sind unverändert. Danach `te validate` ohne
+Fehler, `fab import` in die Kopie, Aktualisierung über die API in 13 s, ohne Gateway und ohne Anmeldedaten.
+
+Folgen:
+
+- Die Kopie lässt sich jederzeit im Dienst aktualisieren, die Daten ändern sich dabei nicht (sie stehen in der Definition).
+- Die Definition der Kopie ist 2,2 MB groß; in Power BI Desktop oder Git wäre das unhandlich. Für die Demo spielt es
+  keine Rolle: dwg liest weiter das lokale TMDL (`PnL ChartkitchenDemoKit.SemanticModel`) für Felder und Formate, die
+  App fragt die Kopie im Dienst ab.
+- Wer lieber das Original mit Dateiquellen im Demo-Workspace hat: `PnL Demo\Budapest BI Forum.pbip` in Power BI
+  Desktop öffnen und dorthin veröffentlichen, das überschreibt die Kopie. Danach die Vorprüfung noch einmal laufen
+  lassen, sie trägt die Modell-ID neu ein.
+- Der Bericht „Budapest BI Forum“ ist nicht mitkopiert, nur das Modell.
+
 ## Was dabei zu notieren ist
 
 | Punkt | Erwartung bisher | Gemessen in der Generalprobe |
@@ -117,7 +137,7 @@ der Probe wieder entfernen lassen, falls sie am Samstag nicht im Ordner stehen s
 | fabscan über das deployte Projekt | 36 bis 42 s, sechs Hinweise | |
 | App läuft nach `tidy` (im Ordner „Probe“) weiter | nicht geprüft | |
 | Welche Items die Probe angelegt hat (Namen, Typen) | App plus Konnektor-Item, vermutet | |
-| Modell nach dem Veröffentlichen im Demo-Workspace, Bericht zeigt Zahlen | nicht geprüft | |
+| Modell im Demo-Workspace liefert der App Daten | per DAX geprüft (Werte wie im Original), mit der App nicht | |
 
 ## Wenn etwas scheitert
 

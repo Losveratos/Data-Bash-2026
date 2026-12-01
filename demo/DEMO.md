@@ -73,10 +73,10 @@ nichts.
 | Modell als TMDL | Ordner `…\PnL ChartkitchenDemoKit.SemanticModel\definition` griffbereit (für die MockupKitchen) | 12 Tabellen, 92 Measures |
 | MockupKitchen | datenwgknowledgekitchen.com/mockup-kitchen.html offen, Sprache English, Schalter „IBCS-inspired Templates“ schon einmal eingeschaltet | Version 0.12.1 oben links |
 | Arbeitsordner | `%USERPROFILE%\Desktop\fabric-apps\databash-live` leer, vor allem kein Unterordner `databash-demo` | Anderer Ort: `$env:DATABASH_WORK` |
-| Ziel-Workspace | **„DEMO DATA BASH 2026“** (angelegt am 1.12.2026, Trial-Kapazität, North Europe). Die App vom Samstag liegt auf der obersten Ebene, alles aus der Generalprobe im Ordner „Probe“ | Das Modell „Budapest BI Forum“ liegt im gleichnamigen Workspace, nicht hier |
+| Ziel-Workspace | **„DEMO DATA BASH 2026“** (angelegt am 1.12.2026, Trial-Kapazität, North Europe). Die App vom Samstag liegt auf der obersten Ebene, alles aus der Generalprobe im Ordner „Probe“ | Das Modell „Budapest BI Forum“ liegt seit 1.12. ebenfalls hier, mit Daten (siehe `GENERALPROBE.md`, Abschnitt „Das Modell im Demo-Workspace“) |
 | IDs | `$env:DATABASH_WS_ID` (Ziel-Workspace) und `$env:DATABASH_MODEL_ID` (Semantikmodell) in beiden Terminals gesetzt: `. .\local.env.ps1` (schreibt `generalprobe.ps1 -Phase preflight`), danach `$env:DATABASH_ITEM = 'Data Bash 2026 demo'` und `Remove-Item Env:DATABASH_WORK` | Die IDs gehören nicht ins Repo |
 | Rayfin-Anmeldung | `npx rayfin login` kurz vor dem Slot, `npx rayfin login status` | `login status` zeigt „Signed in“ und die Ablaufzeit („Expires“). Am 17.11. und am 1.12. waren es jeweils rund anderthalb Stunden Restlaufzeit: neu anmelden, wenn weniger als 30 Minuten bleiben |
-| Fabric im Browser | zwei Tabs offen, angemeldet mit dem Konto, das auch `rayfin login` nutzt: Workspace „Budapest BI Forum“ (das Modell) und Workspace „DEMO DATA BASH 2026“ (das Ziel) | Modell sichtbar; im Ziel nur der Ordner „Probe“ |
+| Fabric im Browser | Workspace „DEMO DATA BASH 2026“ offen, angemeldet mit dem Konto, das auch `rayfin login` nutzt | Semantikmodell „Budapest BI Forum“ und Ordner „Probe“ sichtbar, sonst nichts |
 | Tenant und Kapazität | Schalter „Fabric Apps (preview)“ und „Semantic Model Execute Queries REST API“, Region mit Fabric Apps, Kapazität nicht gedrosselt | Am 17.11. lief es in North Europe. F2 drosselt schnell (429, „capacity exhausted“) |
 | fabscan | `pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"` | `fabscan --version` 0.6.2 oder neuer. Auf dem Demo-Laptop war es am 1.12. nicht installiert |
 | Rückfall-App | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo` liegt bereit (am 1.12. mit Schritt 0 angelegt: Pakete und Analytics-Paket, kein Konnektor, keine Seiten) | Falls das Gerüst live nicht rechtzeitig fertig wird: `$env:DATABASH_WORK` auf den Ordner `databash-rueckfall` setzen |
@@ -98,9 +98,9 @@ nichts.
 
 ### Schritt 0 · Leerer Ordner (0:00 bis 2:00)
 
-Zeigen: das Modell „Budapest BI Forum“ in seinem Workspace, dann den Workspace „DEMO DATA BASH 2026“: auf der obersten
-Ebene nichts, nur der Ordner „Probe“ mit der App aus der Generalprobe (die fertige App dort ist zugleich der Rückfall,
-falls der Deploy live scheitert). Der Arbeitsordner ist leer. Dann in Terminal 2:
+Zeigen: den Workspace „DEMO DATA BASH 2026“: das Semantikmodell „Budapest BI Forum“, dazu nur der Ordner „Probe“ mit der
+App aus der Generalprobe (die fertige App dort ist zugleich der Rückfall, falls der Deploy live scheitert). Der
+Arbeitsordner ist leer. Dann in Terminal 2:
 
 ```powershell
 .\demo.ps1 -Step scaffold
