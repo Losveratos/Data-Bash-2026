@@ -10,6 +10,31 @@ Modell und einer App mit drei Seiten. Was gemessen ist und was nicht, steht unte
 
 Die Darstellung ist an IBCS angelehnt, nicht zertifiziert. Alle Daten sind synthetisch.
 
+## Der ganze Slot: 60 Minuten
+
+Michaels Angabe vom 1.12.2026. Die Demo ist der halbe Slot, die Baustein-Folien davor sind bewusst kurz: je Folie
+erst der Satz (Statement), dann aufdecken, dann weiter.
+
+| Zeit | Teil | Folien | Dauer |
+| --- | --- | --- | --- |
+| 0:00 | Intro | 1 bis 2 | 2 min |
+| 0:02 | Why standards | 3 bis 5 | 5 min |
+| 0:07 | The components: die Kette, dann acht Bausteine | 6 bis 14 | 13 min, rund 1:30 je Folie |
+| 0:20 | Demo live | 15, dann Browser und Terminal | 30 min |
+| 0:50 | What remains | 16 bis 19 | 5 min |
+| 0:55 | Fragen | 19 bleibt stehen | 5 min |
+
+Die Zeitmarken im Abschnitt „Ablauf mit Zeitmarken“ zählen ab Beginn der Demo, also ab Minute 20 des Slots.
+
+- **Reserve, wenn der erste Teil überzieht:** Folie 5 (IBCS auf einer Seite) nur als Satz zeigen, Baustein 7
+  (Power BI) in einem Satz. Das holt zwei bis drei Minuten.
+- **Reserve, wenn die Demo überzieht:** fabscan nicht live, sondern Folie F5 (spart eine Minute); „What remains“ auf
+  die Folie „Four things you can do on Monday“ kürzen.
+- **Das Gerüst früher starten:** Wer mag, startet `.\demo.ps1 -Step scaffold` schon bei Baustein 6 (Fabric App,
+  etwa Minute 15 des Slots) und sagt es dort an. Dann ist das Projekt fertig, bevor die Demo beginnt, und der Puffer
+  in Schritt 3 wächst von sechs auf elf Minuten. Die Demo beginnt dann trotzdem bei null: Es gibt noch keine Spec,
+  keine Seite, keinen Konnektor.
+
 ## Vorschlag: Modell und Seiten
 
 **Modell: „Budapest BI Forum“** (lokal als TMDL: `%USERPROFILE%\Desktop\PnL Demo\PnL ChartkitchenDemoKit.SemanticModel`).
@@ -273,9 +298,9 @@ aufzeichnen. Das ist zugleich die Rückfall-Aufzeichnung und schließt die drei 
 
 ## Varianten
 
-- **Kürzerer Slot:** Die acht Baustein-Folien im Deck tragen je ein Kennzeichen „DEMO 0“ bis „DEMO 5“. Statt erst alle
-  Bausteine zu zeigen und dann 30 Minuten Demo zu machen, lassen sich die Folien als Stationen der Demo nutzen: Folie,
-  Schritt, nächste Folie. Das spart rund acht Minuten.
+- **Stationen statt Block:** Die acht Baustein-Folien im Deck tragen je ein Kennzeichen „DEMO 0“ bis „DEMO 5“. Statt
+  erst alle Bausteine zu zeigen und dann 30 Minuten Demo zu machen, lassen sich die Folien als Stationen der Demo
+  nutzen: Folie, Schritt, nächste Folie. Das spart rund acht Minuten, falls der Slot doch kürzer wird.
 - **Aufzeichnung statt live:** dieselben Schritte, nur das Gerüst vorab. Schnittstellen sind die Zeitmarken oben.
 - **Derselbe Bericht in Power BI** (nicht Teil der 30 Minuten): `dwg pbip new`, `register`, `pages`, `validate` aus
   derselben Spec. Ablauf im Archiv `archiv-2026-11-27\DEMO.md`, Schritt 5 und 6.
