@@ -1,11 +1,14 @@
 ﻿# =====================================================================================================
-#  Data Bash 2026 - dress rehearsal WITH deploy, into a throwaway workspace
+#  Data Bash 2026 - dress rehearsal WITH deploy
 #  Closes what the local rehearsal could not check: rayfin connector add, rayfin up, the deployed app.
+#  Target is the demo workspace itself ("DEMO DATA BASH 2026"). Everything the rehearsal creates is moved into
+#  the folder "Probe" afterwards, so the talk can show it in the same workspace and the root stays empty for Saturday.
 #
 #    .\generalprobe.ps1 -Phase preflight     reads only: tools, sign-ins, workspace, model, capacity; writes local.env.ps1
-#    .\generalprobe.ps1 -Phase workspace     CHANGES FABRIC: creates the throwaway workspace on the chosen capacity
+#    .\generalprobe.ps1 -Phase workspace     CHANGES FABRIC: creates workspace and folder if they are missing (both exist since 1.12.2026)
 #    .\generalprobe.ps1 -Phase run           CHANGES FABRIC: scaffold, spec, pages, preview, deploy, scan - with timings
-#    .\generalprobe.ps1 -Phase cleanup       prints the commands that remove the app and the workspace (runs nothing)
+#    .\generalprobe.ps1 -Phase tidy          CHANGES FABRIC: moves the items of the rehearsal into the folder (asks first)
+#    .\generalprobe.ps1 -Phase cleanup       prints how to remove the rehearsal items again (runs nothing, never the workspace)
 #    .\generalprobe.ps1 -Phase run -DryRun   touches nothing in Fabric: tests the script itself; stops at step pages, as it must
 #
 #  Phases "workspace" and "run" are for a person with the Fabric sign-in. They ask before they start.
@@ -13,10 +16,11 @@
 #  Windows PowerShell 5.1, UTF-8 with BOM, ASCII only.
 # =====================================================================================================
 param(
-    [ValidateSet('preflight', 'workspace', 'run', 'cleanup')] [string]$Phase = 'preflight',
+    [ValidateSet('preflight', 'workspace', 'run', 'tidy', 'cleanup')] [string]$Phase = 'preflight',
     [string]$ModelWorkspace  = 'Budapest BI Forum',
     [string]$ModelName       = 'Budapest BI Forum',
-    [string]$TargetWorkspace = 'Data Bash Probe',
+    [string]$TargetWorkspace = 'DEMO DATA BASH 2026',
+    [string]$Folder          = 'Probe',                  # folder in the target workspace for everything the rehearsal creates
     [string]$Capacity        = '',                       # name as in: fab ls .capacities   (empty = ask in phase workspace)
     [string]$Item            = 'Data Bash 2026 Probe',
     [switch]$FreshExport,                                # take Downloads\mockup-spec.json instead of the rehearsed export
@@ -39,6 +43,15 @@ function confirm-step($Text) {
 }
 # fab prints JSON strings with quotes and sometimes a blank line first
 function fab-value { $o = (& fab @args 2>$null | Out-String).Trim(); if ($LASTEXITCODE -ne 0) { return '' }; return $o.Trim('"') }
+# fab api prints { status_code, text }; parse from the first brace
+function fab-json { $o = (& fab api @args 2>$null | Out-String); $i = $o.IndexOf('{'); if ($i -lt 0) { return $null }; return ($o.Substring($i) | ConvertFrom-Json) }
+function folder-id($WsId) { $r = fab-json -X get "workspaces/$WsId/folders"; return @($r.text.value | Where-Object { $_.displayName -eq $Folder })[0].id }
+# items the rehearsal created: the app item and what rayfin names after it (for example <Item>_connector)
+function probe-items($WsId) {
+    $stem = ($Item -replace '[^A-Za-z0-9]', '_')
+    $r = fab-json -X get "workspaces/$WsId/items"
+    return @($r.text.value | Where-Object { $_.displayName -eq $Item -or $_.displayName -like "$stem*" -or $_.displayName -like "$Item*" })
+}
 
 switch ($Phase) {
 
@@ -57,6 +70,7 @@ switch ($Phase) {
         say '--- target workspace' 'Cyan'
         $wsId = fab-value get "$TargetWorkspace.Workspace" -q id
         if ($wsId) { say "ok    '$TargetWorkspace' exists" } else { say "      '$TargetWorkspace' does not exist yet: phase workspace creates it" 'Gray' }
+        if ($wsId) { if (folder-id $wsId) { say "ok    folder '$Folder' exists" } else { say "      folder '$Folder' is missing: phase workspace creates it" 'Gray' } }
         say '--- capacities (pick one for phase workspace; F2 throttles quickly)' 'Cyan'
         & fab ls .capacities -l 2>$null | ForEach-Object { $_ -replace '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', '<id>' }
         # local file with the ids, for both terminals:  . .\local.env.ps1
@@ -76,13 +90,20 @@ switch ($Phase) {
 
     # -------------------------------------------------------------------------------------------------
     'workspace' {
-        if (fab-value get "$TargetWorkspace.Workspace" -q id) { say "'$TargetWorkspace' exists already, nothing to do."; break }
-        if (-not $Capacity) {
-            & fab ls .capacities 2>$null
-            $Capacity = Read-Host 'Capacity name (without .Capacity)'
-        }
-        if (-not (confirm-step "This creates the workspace '$TargetWorkspace' on capacity '$Capacity' in Fabric.")) { say 'Stopped, nothing created.' 'Yellow'; break }
-        & fab mkdir "$TargetWorkspace.Workspace" -P "capacityname=$Capacity"
+        $wsId = fab-value get "$TargetWorkspace.Workspace" -q id
+        if (-not $wsId) {
+            if (-not $Capacity) {
+                & fab ls .capacities 2>$null
+                $Capacity = Read-Host 'Capacity name (without .Capacity)'
+            }
+            if (-not (confirm-step "This creates the workspace '$TargetWorkspace' on capacity '$Capacity' in Fabric.")) { say 'Stopped, nothing created.' 'Yellow'; break }
+            & fab mkdir "$TargetWorkspace.Workspace" -P "capacityname=$Capacity"
+            $wsId = fab-value get "$TargetWorkspace.Workspace" -q id
+        } else { say "'$TargetWorkspace' exists already." }
+        if ($wsId -and -not (folder-id $wsId)) {
+            if (-not (confirm-step "This creates the folder '$Folder' in '$TargetWorkspace'.")) { say 'Stopped, no folder created.' 'Yellow'; break }
+            & fab mkdir "$TargetWorkspace.Workspace/$Folder.Folder"
+        } elseif ($wsId) { say "Folder '$Folder' exists already." }
         & $PSCommandPath -Phase preflight -ModelWorkspace $ModelWorkspace -ModelName $ModelName -TargetWorkspace $TargetWorkspace -Item $Item
     }
 
@@ -118,15 +139,42 @@ switch ($Phase) {
             if ($res -ne 'ok' -and $name -in @('pages', 'deploy')) { say "Step $name needs a look. Stopping here, see the output above." 'Red'; $stopped = $true; break }
         }
         say "Timings: $log"
-        if (-not $stopped) { say 'Now by hand: open the hosted URL, sign in, change Region, click a bar, dark mode, open the P&L. Note the seconds until the first page shows data.' }
+        if (-not $stopped) {
+            say 'Now by hand: open the hosted URL, sign in, change Region, click a bar, dark mode, open the P&L. Note the seconds until the first page shows data.'
+            say "When the app works: .\generalprobe.ps1 -Phase tidy   (moves the rehearsal items into the folder '$Folder')"
+        }
+    }
+
+    # -------------------------------------------------------------------------------------------------
+    #  tidy - after the app has been checked by hand: everything of the rehearsal into the folder.
+    #  Not rehearsed yet: whether a Fabric App keeps working after the move. Open the app again afterwards.
+    # -------------------------------------------------------------------------------------------------
+    'tidy' {
+        $wsId = fab-value get "$TargetWorkspace.Workspace" -q id
+        if (-not $wsId) { say "Workspace '$TargetWorkspace' not found." 'Red'; break }
+        $fid = folder-id $wsId
+        if (-not $fid) { say "Folder '$Folder' not found. Run phase workspace." 'Red'; break }
+        $items = @(probe-items $wsId | Where-Object { $_.folderId -ne $fid })
+        if (-not $items.Count) { say "Nothing to move: no item named like '$Item' outside the folder '$Folder'."; break }
+        $items | ForEach-Object { Write-Host ('  {0}.{1}' -f $_.displayName, $_.type) }
+        if (-not (confirm-step "This moves these $($items.Count) item(s) into the folder '$Folder' of '$TargetWorkspace'.")) { say 'Stopped, nothing moved.' 'Yellow'; break }
+        New-Item -ItemType Directory -Force $OutDir | Out-Null
+        $body = Join-Path $OutDir 'move-body.json'      # PowerShell 5.1 breaks JSON with quotes on the command line: pass a file
+        [System.IO.File]::WriteAllText($body, ('{"targetFolderId":"' + $fid + '"}'), (New-Object System.Text.UTF8Encoding $false))
+        foreach ($it in $items) {
+            $r = fab-json -X post "workspaces/$wsId/items/$($it.id)/move" -i $body
+            if ($r.status_code -ge 200 -and $r.status_code -lt 300) { say ('moved  {0}.{1}' -f $it.displayName, $it.type) } else { say ('FAILED {0}.{1}  status {2}' -f $it.displayName, $it.type, $r.status_code) 'Red' }
+        }
+        Remove-Item $body -Force
+        say 'Open the app once more: it must still load its data after the move.'
     }
 
     # -------------------------------------------------------------------------------------------------
     'cleanup' {
-        say 'Nothing runs here. When the rehearsal is done and the recording is saved:' 'Yellow'
-        Write-Host "  fab ls `"$TargetWorkspace.Workspace`"                      # what is in there"
-        Write-Host "  fab rm `"$TargetWorkspace.Workspace`" -f                   # removes the throwaway workspace with the app"
-        Write-Host "  Remove-Item '$Work' -Recurse -Force                        # local project of the rehearsal (first: rmdir the node_modules junctions if any)"
+        say "Nothing runs here. The workspace '$TargetWorkspace' stays, it is the workspace of the talk." 'Yellow'
+        Write-Host "  The rehearsal items sit in the folder '$Folder'. To remove them: Fabric portal, folder '$Folder', delete the items,"
+        Write-Host "  or per item:  fab rm `"$TargetWorkspace.Workspace/<name>.<type>`" -f"
+        Write-Host "  Remove-Item '$Work' -Recurse -Force                        # local project of the rehearsal"
         Write-Host '  Keep: Desktop\fabric-apps\databash-rueckfall (fallback scaffold for the talk)'
     }
 }

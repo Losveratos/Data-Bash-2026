@@ -2,45 +2,53 @@
 
 **Wozu:** Die lokale Probe vom 1.12. hat alles bis zum Build geprüft. Offen sind genau die Schritte, die Fabric
 brauchen: `rayfin connector add`, `rayfin up` für ein frisches Projekt, die deployte App mit Anmeldung, Daten und
-Querfilter. Die Generalprobe schließt das in einem Wegwerf-Workspace, misst die Zeiten und liefert nebenbei die
-Aufzeichnung für den Rückfall.
+Querfilter. Die Generalprobe schließt das, misst die Zeiten und liefert nebenbei die Aufzeichnung für den Rückfall.
 
-**Wer:** Deploy und Workspace macht ein Mensch mit Fabric-Anmeldung. Das Skript fragt vor beiden Schritten nach.
-Dauer: rund 25 Minuten, davon 9 Minuten Warten auf das Gerüst.
+**Wohin:** in den Workspace **„DEMO DATA BASH 2026“**. Das ist zugleich der Workspace für den Vortrag (Michaels
+Vorgabe vom 1.12.2026). Alles, was die Probe anlegt, kommt danach in den Ordner **„Probe“**. So bleibt die oberste
+Ebene für Samstag leer, und die geprobte App lässt sich im selben Workspace zeigen, ohne zu suchen.
+
+**Wer:** Deploy macht ein Mensch mit Fabric-Anmeldung. Das Skript fragt vor jedem Schritt, der Fabric ändert, nach.
+Dauer: rund 25 Minuten bei ruhigem Rechner, davon 9 Minuten Warten auf das Gerüst.
 
 ## Was schon vorbereitet ist (Stand 1.12.2026)
 
 | Was | Stand |
 | --- | --- |
-| Skript | `demo\generalprobe.ps1` mit vier Phasen: `preflight` (liest nur), `workspace`, `run`, `cleanup` (zeigt nur Befehle) |
-| Fabric CLI | `fab` ist angemeldet. Vier Workspaces sichtbar, darunter „Budapest BI Forum“ mit dem Modell |
-| Kapazitäten | drei in North Europe: eine F2, die Trial-Kapazität (FTL64), Premium Per User. **Vorschlag: die Trial-Kapazität**; die F2 drosselt schnell |
-| IDs | `demo\local.env.ps1` (nicht im Git) mit Modell-ID, Item-Namen und Arbeitsordner; die Workspace-ID kommt dazu, sobald der Workspace existiert |
-| Rückfall-Gerüst | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo`, angelegt am 1.12. mit `demo.ps1 -Step scaffold` (der erste Lauf dieses Schritts unter PowerShell, er lief durch). Frisches Rayfin-Projekt mit Paketen und Analytics-Paket, ohne Konnektor und ohne Seiten. Bleibt bis nach dem Vortrag stehen. Der Lauf brauchte 32 Minuten, weil der Rechner unter Last stand (siehe `DEMO.md`, „Rechner ruhig“) |
-| Geprobte Dateien | `demo\spec\mockup-spec.json` (Export) und `demo\spec\app-spec.json` (fertige Spec) |
+| Workspace | „DEMO DATA BASH 2026“ ist angelegt, auf der Trial-Kapazität (FTL64) in North Europe, leer |
+| Ordner | „Probe“ im Workspace ist angelegt |
+| Skript | `demo\generalprobe.ps1` mit fünf Phasen: `preflight` (liest nur), `workspace` (legt nur an, was fehlt), `run`, `tidy`, `cleanup` (zeigt nur Hinweise) |
+| Fabric CLI | `fab` ist angemeldet |
 | Rayfin | angemeldet (`npx rayfin login status` zeigt „Signed in“ und die Ablaufzeit); vor Phase `run` neu prüfen |
-| Modell-Workspace | „Budapest BI Forum“ liegt auf der Trial-Kapazität, das Modell ist da |
+| Modell | „Budapest BI Forum“ im gleichnamigen Workspace, ebenfalls auf der Trial-Kapazität. Es liegt also **nicht** im Demo-Workspace; der Konnektor der App zeigt hinüber. **Nicht geprüft:** ein Konnektor über die Workspace-Grenze (am 17.11. lagen App und Modell im selben Workspace). Offene Frage an Michael: Modell in den Demo-Workspace kopieren? |
+| IDs | `demo\local.env.ps1` (nicht im Git) mit Workspace-ID, Modell-ID, Item-Namen und Arbeitsordner |
+| Rückfall-Gerüst | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo`, angelegt am 1.12. mit `demo.ps1 -Step scaffold` (der erste Lauf dieses Schritts unter PowerShell, er lief durch). Frisches Rayfin-Projekt mit Paketen und Analytics-Paket, ohne Konnektor und ohne Seiten. Bleibt bis nach dem Vortrag stehen |
+| Geprobte Dateien | `demo\spec\mockup-spec.json` (Export) und `demo\spec\app-spec.json` (fertige Spec) |
 | Noch nicht da | fabscan (`pip install`, siehe `DEMO.md`); ohne fabscan überspringt der letzte Schritt und sagt es |
+
+## Namen
+
+| Was | Probe | Samstag |
+| --- | --- | --- |
+| Workspace | DEMO DATA BASH 2026 | DEMO DATA BASH 2026 |
+| App-Item | „Data Bash 2026 Probe“, danach im Ordner „Probe“ | „Data Bash 2026 demo“, oberste Ebene |
+| Lokaler Arbeitsordner | `…\fabric-apps\databash-probe` | `…\fabric-apps\databash-live` |
+
+Die Namen unterscheiden sich, damit die Probe die App vom Samstag nicht überschreibt. Rayfin legt zum Konnektor ein
+weiteres Item an, das nach der App heißt (im Workspace „Budapest BI Forum“ war das
+`Budapest_BI_Forum_demo_connector`); Phase `tidy` verschiebt es mit.
 
 ## Ablauf
 
-Zwei Terminals in `…\Data Bash 2026\demo`. Bildschirmaufzeichnung starten, bevor Phase `run` beginnt.
+Zwei Terminals in `…\Data Bash 2026\demo`. Rechner ruhig (andere Sitzungen und npm-Läufe beenden).
+Bildschirmaufzeichnung starten, bevor Phase `run` beginnt.
 
 ```powershell
 .\generalprobe.ps1 -Phase preflight
 ```
 
-Liest nur. Erwartet: lokale Punkte ok (fabscan und die Workspace-ID dürfen noch fehlen), `fab` angemeldet, Modell
-gefunden, Liste der Kapazitäten.
-
-```powershell
-.\generalprobe.ps1 -Phase workspace
-```
-
-**Ändert Fabric:** legt den Workspace „Data Bash Probe“ an. Fragt nach dem Namen der Kapazität (wie in der Liste, ohne
-`.Capacity`) und dann nach „yes“. Danach läuft die Vorprüfung noch einmal und trägt die Workspace-ID ein.
-Wer lieber einen vorhandenen Workspace nimmt: `-TargetWorkspace "<Name>"` bei allen Phasen angeben, dann entfällt
-dieser Schritt.
+Liest nur. Erwartet: lokale Punkte ok (fabscan darf noch fehlen), `fab` angemeldet, Modell gefunden, Workspace und
+Ordner vorhanden.
 
 ```powershell
 npx rayfin login            # in einem Rayfin-Projekt, zum Beispiel im Rückfall-Gerüst
@@ -49,8 +57,8 @@ npx rayfin login            # in einem Rayfin-Projekt, zum Beispiel im Rückfall
 
 **Ändert Fabric:** fragt nach „yes“, dann laufen nacheinander Gerüst (rund 9 Minuten), Spec, Seiten mit
 `rayfin connector add`, lokale Vorschau, Deploy (`rayfin up`, Konnektor, `rayfin up`), fabscan. Jeder Schritt wird
-gemessen; die Zeiten stehen danach in `demo\out\generalprobe-<Datum>.md`. Bleibt der Schritt `pages` oder `deploy`
-hängen oder meldet einen Fehler, hält das Skript an.
+gemessen; die Zeiten stehen danach in `demo\out\generalprobe-<Datum>.md`. Meldet der Schritt `pages` oder `deploy`
+einen Fehler, hält das Skript an.
 
 - Ohne Schalter nimmt die Probe den geprobten Export aus `demo\spec`. Mit `-FreshExport` nimmt sie
   `Downloads\mockup-spec.json`: dann vorher die zwei Seiten in der MockupKitchen bauen und die Zeit mit der Stoppuhr
@@ -63,11 +71,20 @@ Danach von Hand, mit Blick auf die Uhr: die URL aus der Ausgabe von `rayfin up` 
 einen Balken klicken, Dunkelmodus, GuV aufklappen.
 
 ```powershell
+.\generalprobe.ps1 -Phase tidy
+```
+
+**Ändert Fabric:** zeigt die Items der Probe, fragt nach „yes“ und verschiebt sie in den Ordner „Probe“. `rayfin up`
+kennt keine Ordner-Option, darum dieser Schritt hinterher. **Nicht geprobt:** ob eine Fabric App nach dem Verschieben
+unverändert läuft. Deshalb die App danach noch einmal öffnen. Läuft sie nicht mehr, das Item im Portal zurück auf die
+oberste Ebene ziehen und es mir sagen.
+
+```powershell
 .\generalprobe.ps1 -Phase cleanup
 ```
 
-Führt nichts aus, zeigt nur die Befehle zum Aufräumen. Den Wegwerf-Workspace erst löschen, wenn die Aufzeichnung
-gesichert ist; wer mag, lässt ihn bis nach dem Vortrag als lebende Rückfall-App stehen.
+Führt nichts aus. Der Workspace bleibt, er ist der Workspace des Vortrags. Die Phase zeigt nur, wie sich die Items
+der Probe wieder entfernen lassen, falls sie am Samstag nicht im Ordner stehen sollen.
 
 ## Was dabei zu notieren ist
 
@@ -84,6 +101,9 @@ gesichert ist; wer mag, lässt ihn bis nach dem Vortrag als lebende Rückfall-Ap
 | Querfilter (Klick auf einen Balken), Slicer Region, Dunkelmodus | nicht geprüft | |
 | Englisch überall, Zahlen en-US | lokal gesehen | |
 | fabscan über das deployte Projekt | 36 bis 42 s, sechs Hinweise | |
+| App läuft nach `tidy` (im Ordner „Probe“) weiter | nicht geprüft | |
+| Welche Items die Probe angelegt hat (Namen, Typen) | App plus Konnektor-Item, vermutet | |
+| Konnektor auf ein Modell in einem anderen Workspace liefert Daten | nicht geprüft | |
 
 ## Wenn etwas scheitert
 
@@ -91,10 +111,11 @@ gesichert ist; wer mag, lässt ihn bis nach dem Vortrag als lebende Rückfall-Ap
 | --- | --- |
 | `rayfin connector add` kennt eine Option nicht oder fragt nach | Ausgabe von `npx rayfin connector add --help` ansehen; den Befehl in `demo.ps1` (Schritt `pages`) anpassen. Das ist der wichtigste Fund, den die Probe bringen kann |
 | `rayfin up`: 401 oder 403 | `npx rayfin login`, dann `.\generalprobe.ps1 -Phase run -SkipScaffold -Yes` |
-| `rayfin up`: „capacity“, 429, 500 | Kapazität gedrosselt oder Fabric Apps in der Region gestört; andere Kapazität zuweisen (`fab assign`) und noch einmal |
+| `rayfin up`: „capacity“, 429, 500 | Kapazität gedrosselt oder Fabric Apps in der Region gestört; später noch einmal. Nicht auf die F2 ausweichen, sie drosselt schneller |
 | App online: „Connector 'budapest' is not declared“ | das zweite `rayfin up` ist nicht gelaufen; `.\demo.ps1 -Step deploy -Live` |
 | App online zeigt „Daten fehlen“ in der GuV | Meldung notieren; lokal läuft dieselbe Spec. Verdacht zuerst: Berechtigung aufs Modell (Build), dann Spaltennamen |
 | App lädt, aber deutsch | `"lang": "en"` fehlt in der Spec: `finish.mjs` ist nicht gelaufen |
+| `tidy` findet nichts | Die Items heißen anders als erwartet: im Portal nachsehen und von Hand in den Ordner ziehen; Namen notieren |
 
 ## Danach
 
@@ -102,5 +123,6 @@ gesichert ist; wer mag, lässt ihn bis nach dem Vortrag als lebende Rückfall-Ap
    (Abschnitt „Was gemessen ist und was nicht“) und auf Folie F4 und der Folie „What is still missing“ die
    Deploy-Zeiten ersetzen.
 2. Aufzeichnung schneiden oder ganz lassen: Sie ist der Rückfall für die Schritte 4 und 5.
-3. Entscheiden, in welchen Workspace die Demo am Samstag deployt (`$env:DATABASH_WS_ID`), und ob der Probe-Workspace
-   bis dahin stehen bleibt.
+3. Für Samstag in beiden Terminals `. .\local.env.ps1` laden und danach den Item-Namen und den Arbeitsordner auf
+   die Werte für den Vortrag setzen: `$env:DATABASH_ITEM = 'Data Bash 2026 demo'` und `$env:DATABASH_WORK` löschen
+   (`Remove-Item Env:DATABASH_WORK`), dann gilt wieder `…\fabric-apps\databash-live`.

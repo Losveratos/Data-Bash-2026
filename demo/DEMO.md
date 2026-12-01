@@ -73,9 +73,10 @@ nichts.
 | Modell als TMDL | Ordner `…\PnL ChartkitchenDemoKit.SemanticModel\definition` griffbereit (für die MockupKitchen) | 12 Tabellen, 92 Measures |
 | MockupKitchen | datenwgknowledgekitchen.com/mockup-kitchen.html offen, Sprache English, Schalter „IBCS-inspired Templates“ schon einmal eingeschaltet | Version 0.12.1 oben links |
 | Arbeitsordner | `%USERPROFILE%\Desktop\fabric-apps\databash-live` leer, vor allem kein Unterordner `databash-demo` | Anderer Ort: `$env:DATABASH_WORK` |
-| IDs | `$env:DATABASH_WS_ID` (Ziel-Workspace) und `$env:DATABASH_MODEL_ID` (Semantikmodell) in beiden Terminals gesetzt | Suchen: `npx rayfin connector search "Budapest BI Forum" --type fabric-semanticmodel --all-workspaces --json`. Die IDs gehören nicht ins Repo |
+| Ziel-Workspace | **„DEMO DATA BASH 2026“** (angelegt am 1.12.2026, Trial-Kapazität, North Europe). Die App vom Samstag liegt auf der obersten Ebene, alles aus der Generalprobe im Ordner „Probe“ | Das Modell „Budapest BI Forum“ liegt im gleichnamigen Workspace, nicht hier |
+| IDs | `$env:DATABASH_WS_ID` (Ziel-Workspace) und `$env:DATABASH_MODEL_ID` (Semantikmodell) in beiden Terminals gesetzt: `. .\local.env.ps1` (schreibt `generalprobe.ps1 -Phase preflight`), danach `$env:DATABASH_ITEM = 'Data Bash 2026 demo'` und `Remove-Item Env:DATABASH_WORK` | Die IDs gehören nicht ins Repo |
 | Rayfin-Anmeldung | `npx rayfin login` kurz vor dem Slot, `npx rayfin login status` | `login status` zeigt „Signed in“ und die Ablaufzeit („Expires“). Am 17.11. und am 1.12. waren es jeweils rund anderthalb Stunden Restlaufzeit: neu anmelden, wenn weniger als 30 Minuten bleiben |
-| Fabric im Browser | Workspace offen, angemeldet mit dem Konto, das auch `rayfin login` nutzt | Modell „Budapest BI Forum“ sichtbar |
+| Fabric im Browser | zwei Tabs offen, angemeldet mit dem Konto, das auch `rayfin login` nutzt: Workspace „Budapest BI Forum“ (das Modell) und Workspace „DEMO DATA BASH 2026“ (das Ziel) | Modell sichtbar; im Ziel nur der Ordner „Probe“ |
 | Tenant und Kapazität | Schalter „Fabric Apps (preview)“ und „Semantic Model Execute Queries REST API“, Region mit Fabric Apps, Kapazität nicht gedrosselt | Am 17.11. lief es in North Europe. F2 drosselt schnell (429, „capacity exhausted“) |
 | fabscan | `pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"` | `fabscan --version` 0.6.2 oder neuer. Auf dem Demo-Laptop war es am 1.12. nicht installiert |
 | Rückfall-App | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo` liegt bereit (am 1.12. mit Schritt 0 angelegt: Pakete und Analytics-Paket, kein Konnektor, keine Seiten) | Falls das Gerüst live nicht rechtzeitig fertig wird: `$env:DATABASH_WORK` auf den Ordner `databash-rueckfall` setzen |
@@ -97,8 +98,9 @@ nichts.
 
 ### Schritt 0 · Leerer Ordner (0:00 bis 2:00)
 
-Zeigen: der Workspace in Fabric mit dem Modell, sonst nichts für diese Demo. Der Arbeitsordner ist leer. Dann in
-Terminal 2:
+Zeigen: das Modell „Budapest BI Forum“ in seinem Workspace, dann den Workspace „DEMO DATA BASH 2026“: auf der obersten
+Ebene nichts, nur der Ordner „Probe“ mit der App aus der Generalprobe (die fertige App dort ist zugleich der Rückfall,
+falls der Deploy live scheitert). Der Arbeitsordner ist leer. Dann in Terminal 2:
 
 ```powershell
 .\demo.ps1 -Step scaffold
@@ -242,8 +244,9 @@ erzählen, was gerade passiert. Der zweite Lauf ist nötig, sonst kennt die App 
   Minuten ist der Schritt großzügig geplant.
 - `.\demo.ps1 -Step build` baut vorab lokal (`npm run build:fabric`). Auf der Bühne nur, wenn Zeit ist.
 - Ohne `-Live` deployt das Skript nichts und zeigt nur die drei Befehle.
-- **Rückfall:** Scheitert der Deploy (Kapazität, Anmeldung, Netz): Folie F4 mit den Befehlen und Zeiten, dazu die
-  lokale Vorschau aus Schritt 3, die noch offen ist. Wenn es eine Aufzeichnung der Generalprobe gibt: diese zeigen.
+- **Rückfall:** Scheitert der Deploy (Kapazität, Anmeldung, Netz): die App aus der Generalprobe öffnen, sie liegt im
+  selben Workspace im Ordner „Probe“ und ist aus derselben Spec entstanden. Dazu Folie F4 mit den Befehlen und
+  Zeiten und die lokale Vorschau aus Schritt 3, die noch offen ist. Wenn es eine Aufzeichnung der Generalprobe gibt: diese zeigen.
 
 ### Schritt 5 · In Fabric, dann fabscan (26:00 bis 30:00)
 
@@ -276,7 +279,8 @@ Laufzeit, TREATAS, feste Filter sichtbar). Der Bericht ist deutsch: `fabscan-ber
 | Deployte App lädt keine Daten | niedrig bis mittel, ungeprüft | Konnektor: zweites `rayfin up` gelaufen? Sonst Folie F3 |
 | `sortBy` auf `L1 Sort` gegen das echte Modell | ungeprüft | Der Feinschliff entfernt `sortBy`; die Reihenfolge kommt aus `sortOrder` |
 
-Empfehlung: vor Samstag eine Generalprobe **mit** Deploy in einen Wegwerf-Workspace und dabei den Bildschirm
+Empfehlung: vor Samstag eine Generalprobe **mit** Deploy in den Workspace „DEMO DATA BASH 2026“ (die Items der Probe
+kommen danach in den Ordner „Probe“) und dabei den Bildschirm
 aufzeichnen. Das ist zugleich die Rückfall-Aufzeichnung und schließt die ungeprüften Punkte. Vorbereitet ist sie:
 `GENERALPROBE.md` (Ablaufzettel) und `generalprobe.ps1` (Vorprüfung, Workspace, Lauf mit Zeitmessung, Aufräumen).
 
