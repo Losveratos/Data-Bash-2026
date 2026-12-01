@@ -95,7 +95,8 @@ switch ($Step) {
         Set-Location $App
         run npx -y npm@11 install
         run node scripts\scaffold.mjs analytics      # = npm run pack:add -- analytics (connector type and query hook)
-        say 'Scaffold ready: empty Rayfin project with the analytics pack. No connector, no page yet.'
+        run node scripts\scaffold.mjs connectors     # connector client; without it rayfin connector add wires nothing (run of 1.12.2026)
+        say 'Scaffold ready: empty Rayfin project with the packs analytics and connectors. No connector, no page yet.'
         done-step
     }
 

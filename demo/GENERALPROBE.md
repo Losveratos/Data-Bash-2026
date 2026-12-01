@@ -24,6 +24,7 @@ Dauer: rund 25 Minuten bei ruhigem Rechner, davon 9 Minuten Warten auf das Gerü
 | IDs | `demo\local.env.ps1` (nicht im Git) mit Workspace-ID, Modell-ID, Item-Namen und Arbeitsordner |
 | Rückfall-Gerüst | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo`, angelegt am 1.12. mit `demo.ps1 -Step scaffold` (der erste Lauf dieses Schritts unter PowerShell, er lief durch). Frisches Rayfin-Projekt mit Paketen und Analytics-Paket, ohne Konnektor und ohne Seiten. Bleibt bis nach dem Vortrag stehen |
 | Geprobte Dateien | `demo\spec\mockup-spec.json` (Export) und `demo\spec\app-spec.json` (fertige Spec) |
+| Offen vor Freitag | Die Live-MockupKitchen (0.14.0) exportiert Spec-Version 4, dwg `main` liest nur bis 3: mit einem frischen Export scheitert der Import. Ohne `-FreshExport` nimmt die Probe den geprobten Export und läuft. Das Rückfall-Gerüst hat nur das Paket `analytics`; vor `rayfin connector add` dort einmal `node scripts\scaffold.mjs connectors` ausführen (ein frisches Gerüst aus `demo.ps1` bekommt beide Pakete) |
 | Noch nicht da | fabscan (`pip install`, siehe `DEMO.md`); ohne fabscan überspringt der letzte Schritt und sagt es |
 
 ## Namen

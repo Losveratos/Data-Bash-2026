@@ -40,6 +40,16 @@ for (const lang of langs) for (const theme of themes) {
       s.classList.add('on'); s.style.display = 'flex';
       s.querySelectorAll('img').forEach(im => { if (!im.complete || im.naturalWidth === 0) out.push(`slide ${i + 1}: image missing ${im.getAttribute('src')}`); });
       const sr = s.getBoundingClientRect();
+      // content must not run into the footer line
+      const ft = s.querySelector(':scope>.foot');
+      if (ft) {
+        const fr = ft.getBoundingClientRect();
+        s.querySelectorAll('.card,.fig,table,pre,svg,.num').forEach(e => {
+          if (e.offsetParent === null || ft.contains(e)) return;
+          const r = e.getBoundingClientRect();
+          if (r.bottom > fr.top + 1 && r.top < fr.bottom && r.right > fr.left && r.left < fr.right) out.push(`slide ${i + 1}: runs into footer ${e.tagName}.${e.className.baseVal ?? e.className} (${Math.round(r.bottom - fr.top)}px)`);
+        });
+      }
       s.querySelectorAll('h1,h2,p,li,.card,.fig,table,pre,.cmd,.wave,.num,.chain,.tl').forEach(e => {
         if (e.offsetParent === null) return;
         const r = e.getBoundingClientRect();

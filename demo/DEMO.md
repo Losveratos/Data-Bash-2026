@@ -19,13 +19,17 @@ erst der Satz (Statement), dann aufdecken, dann weiter.
 | --- | --- | --- | --- |
 | 0:00 | Intro | 1 bis 2 | 2 min |
 | 0:02 | Why standards | 3 bis 5 | 5 min |
-| 0:07 | The components: die Kette, dann acht Bausteine | 6 bis 14 | 13 min, rund 1:30 je Folie |
-| 0:20 | Demo live | 15, dann Browser und Terminal | 30 min |
-| 0:50 | What remains | 16 bis 19 | 5 min |
-| 0:55 | Fragen | 19 bleibt stehen | 5 min |
+| 0:07 | The components: die Kette, dann acht Bausteine | 6 bis 14 | 12 min, gut eine Minute je Folie |
+| 0:19 | Demo live | 15, dann Browser und Terminal | 30 min |
+| 0:49 | One run: ein Durchlauf, protokolliert (ZLATY LEV, 1.12.2026) | 16 bis 18 | 3 min |
+| 0:52 | What remains | 19 bis 22 | 4 min |
+| 0:56 | Fragen | 22 bleibt stehen | 4 min |
 
 Die Zeitmarken im Abschnitt „Ablauf mit Zeitmarken“ zählen ab Beginn der Demo, also ab Minute 20 des Slots.
 
+- **Die Folien 16 bis 18 sind zugleich der stärkste Rückfall:** ein vollständiger Durchlauf von den Rohdaten bis
+  zum Deploy, mit Zeiten (49:15 min bis zum ersten Deploy) und einer Änderung nach Feedback (17 min bis zum Deploy).
+  Scheitert der Deploy live, mit diesen drei Folien weitermachen; die Belege stehen im Anhang R1 bis R6.
 - **Reserve, wenn der erste Teil überzieht:** Folie 5 (IBCS auf einer Seite) nur als Satz zeigen, Baustein 7
   (Power BI) in einem Satz. Das holt zwei bis drei Minuten.
 - **Reserve, wenn die Demo überzieht:** fabscan nicht live, sondern Folie F5 (spart eine Minute); „What remains“ auf
@@ -113,6 +117,7 @@ npx -y '@microsoft/create-rayfin@latest' --project-name databash-demo --template
 cd databash-demo
 npx -y npm@11 install                                                                       # 4:25 min
 node scripts\scaffold.mjs analytics                                                         # 0:26 min (= npm run pack:add -- analytics)
+node scripts\scaffold.mjs connectors                                                        # 0:11 min, sonst verdrahtet `rayfin connector add` nichts
 ```
 
 Sagen: Das ist die einzige lange Wartezeit, und sie gehört npm, nicht dem Playbook. Darum läuft sie jetzt nebenher.
@@ -276,6 +281,7 @@ Laufzeit, TREATAS, feste Filter sichtbar). Der Bericht ist deutsch: `fabscan-ber
 
 | Risiko | Wie wahrscheinlich | Was dann |
 | --- | --- | --- |
+| **Die Live-MockupKitchen exportiert ein neueres Format als dwg `main` liest** | **sicher, Stand 1.12. abends** | Die Live-Seite ist seit 1.12. Version 0.14.0 und schreibt Spec-Version 4. dwg `main` (e8ef4ba, der Demo-Worktree) bricht beim Import ab: „Spec-Version 4 wird … nicht unterstützt (bekannt: 1-3)“. Der Durchlauf vom 1.12. nahm dafür einen lokalen, nicht gepushten dwg-Stand (930e585). **Vor Freitag klären:** dwg `main` nachziehen und den Demo-Worktree darauf setzen. Bis dahin funktioniert Schritt 2 nur mit dem geprobten Export (`-Rehearsed`, MockupKitchen 0.12.1) |
 | Gerüst oder npm scheitert live (Netz, Registry) | mittel | Rückfall-App, `$env:DATABASH_WORK` umsetzen |
 | Gerüst wird nicht rechtzeitig fertig (Rechner unter Last) | mittel, am 1.12. gesehen | Gerüst schon bei Baustein 6 starten; sonst Rückfall-App |
 | MockupKitchen dauert länger als zehn Minuten | mittel | Titel weglassen; ab 12:00 abbrechen und `-Rehearsed` nehmen |

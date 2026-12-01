@@ -232,6 +232,11 @@ html[data-theme=dark] .termfig{border:1px solid var(--line)}
 .prep{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .prep .card{padding:14px 22px} .prep .card p{font-size:21px;line-height:1.36}
 
+/* run log: timeline bars and compact tables */
+svg text.gd{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round} svg .gw{fill:var(--accent)} svg .gq{fill:var(--card);stroke:var(--soft);stroke-width:1.6}
+table.mx.tm{font-size:22px} table.mx.tm th{font-size:17px;padding:6px 12px} table.mx.tm td{padding:9px 12px;line-height:1.25}
+table.mx.tm td:first-child{font-weight:600;white-space:normal} table.mx.tm td.chk{font-size:20px;white-space:nowrap}
+
 /* takeaways */
 .take{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .take .card{padding:30px 34px}
@@ -761,6 +766,175 @@ body.hud #hud{display:block}
   <div class="foot"><span data-en="If the network fails: appendix F1 to F5 shows every step as a picture">Falls das Netz streikt: Anhang F1 bis F5 zeigt jeden Schritt als Bild</span><span>github.com/Losveratos/Data-Bash-2026 · demo/DEMO.md</span></div>
 </section>
 
+<!-- ZL-RUN 1 · ONE RUN, LOGGED -->
+<section class="slide" data-chapter="Durchlauf" data-chapter-en="One run">
+  <div class="kicker" data-en="One run, logged · 1 December 2026">Ein Durchlauf, protokolliert · 1.12.2026</div>
+  <h2 class="t" style="max-width:none" data-en="From raw data to deployed app in 49 minutes">Von den Rohdaten zur deployten App in 49 Minuten</h2>
+  <div class="cols" style="grid-template-columns:1fr 330px;gap:28px;margin-top:6px">
+    <div class="fig" style="padding:14px 18px 10px">
+      <svg viewBox="0 0 1320 700" role="img" aria-label="Zeitleiste des Durchlaufs">
+      <line x1="630" y1="66" x2="630" y2="652" style="stroke:var(--line);stroke-width:1.5"/><text x="630" y="58" font-size="16" text-anchor="middle" class="sf mn">18:00</text>
+      <line x1="730" y1="66" x2="730" y2="652" style="stroke:var(--line);stroke-width:1.5"/><text x="730" y="58" font-size="16" text-anchor="middle" class="sf mn">18:10</text>
+      <line x1="830" y1="66" x2="830" y2="652" style="stroke:var(--line);stroke-width:1.5"/><text x="830" y="58" font-size="16" text-anchor="middle" class="sf mn">18:20</text>
+      <line x1="930" y1="66" x2="930" y2="652" style="stroke:var(--line);stroke-width:1.5"/><text x="930" y="58" font-size="16" text-anchor="middle" class="sf mn">18:30</text>
+      <line x1="1030" y1="66" x2="1030" y2="652" style="stroke:var(--line);stroke-width:1.5"/><text x="1030" y="58" font-size="16" text-anchor="middle" class="sf mn">18:40</text>
+      <line x1="1130" y1="66" x2="1130" y2="652" style="stroke:var(--line);stroke-width:1.5"/><text x="1130" y="58" font-size="16" text-anchor="middle" class="sf mn">18:50</text>
+      <line x1="1230" y1="66" x2="1230" y2="652" style="stroke:var(--line);stroke-width:1.5"/><text x="1230" y="58" font-size="16" text-anchor="middle" class="sf mn">19:00</text>
+      <text x="0" y="58" font-size="15" class="af"><tspan class="en">STEP</tspan><tspan class="de">SCHRITT</tspan></text>
+      <text x="250" y="58" font-size="15" class="af"><tspan class="en">TOOL</tspan><tspan class="de">WERKZEUG</tspan></text>
+      <text x="510" y="58" font-size="15" class="af"><tspan class="en">WHERE</tspan><tspan class="de">WO</tspan></text>
+      <rect x="0" y="74" width="1320" height="34" style="fill:var(--tint);opacity:.55"/>
+      <text x="6" y="97" font-size="18" font-weight="700"><tspan class="en">Read in</tspan><tspan class="de">Einlesen</tspan></text>
+      <text x="250" y="96" font-size="15.5" class="sf mn">notes · skills</text>
+      <text x="510" y="96" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gw" x="610.2" y="82" width="13.2" height="18" rx="3"/>
+      <text x="631" y="96" font-size="15.5" class="mn gd" font-weight="600">1:19</text>
+      <text x="6" y="131" font-size="18" font-weight="700"><tspan class="en">App scaffold</tspan><tspan class="de">App-Gerüst</tspan></text>
+      <text x="250" y="130" font-size="15.5" class="sf mn">create-rayfin · npm 11</text>
+      <text x="510" y="130" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gq" x="623.3" y="116" width="54.7" height="18" rx="3"/>
+      <text x="686" y="130" font-size="15.5" class="mn gd" font-weight="600">5:28</text>
+      <rect x="0" y="142" width="1320" height="34" style="fill:var(--tint);opacity:.55"/>
+      <text x="6" y="165" font-size="18" font-weight="700"><tspan class="en">Lakehouse</tspan><tspan class="de">Lakehouse</tspan></text>
+      <text x="250" y="164" font-size="15.5" class="sf mn">fab mkdir</text>
+      <text x="510" y="164" font-size="15.5" class="sf mn"><tspan class="en">Fabric</tspan><tspan class="de">Fabric</tspan></text>
+      <rect class="gq" x="644.2" y="150" width="3.0" height="18" rx="3"/>
+      <text x="655" y="164" font-size="15.5" class="mn gd" font-weight="600">0:13</text>
+      <text x="6" y="199" font-size="18" font-weight="700"><tspan class="en">Data contract</tspan><tspan class="de">Datenvertrag</tspan></text>
+      <text x="250" y="198" font-size="15.5" class="sf mn">SCHEMA.md</text>
+      <text x="510" y="198" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gw" x="646.7" y="184" width="35.0" height="18" rx="3"/>
+      <text x="690" y="198" font-size="15.5" class="mn gd" font-weight="600">3:30</text>
+      <rect x="0" y="210" width="1320" height="34" style="fill:var(--tint);opacity:.55"/>
+      <text x="6" y="233" font-size="18" font-weight="700"><tspan class="en">Demo data</tspan><tspan class="de">Demodaten</tspan></text>
+      <text x="250" y="232" font-size="15.5" class="sf mn">Python · agent</text>
+      <text x="510" y="232" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gw" x="681.8" y="218" width="139.3" height="18" rx="3"/>
+      <text x="829" y="232" font-size="15.5" class="mn gd" font-weight="600">13:56</text>
+      <text x="6" y="267" font-size="18" font-weight="700"><tspan class="en">Semantic model</tspan><tspan class="de">Semantikmodell</tspan></text>
+      <text x="250" y="266" font-size="15.5" class="sf mn">TMDL · te · agent</text>
+      <text x="510" y="266" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gw" x="682.2" y="252" width="78.0" height="18" rx="3"/>
+      <text x="768" y="266" font-size="15.5" class="mn gd" font-weight="600">7:48</text>
+      <rect x="0" y="278" width="1320" height="34" style="fill:var(--tint);opacity:.55"/>
+      <text x="6" y="301" font-size="18" font-weight="700"><tspan class="en">Mockup</tspan><tspan class="de">Mockup</tspan></text>
+      <text x="250" y="300" font-size="15.5" class="sf mn">MockupKitchen 0.14</text>
+      <text x="510" y="300" font-size="15.5" class="sf mn"><tspan class="en">browser</tspan><tspan class="de">Browser</tspan></text>
+      <rect class="gw" x="681.7" y="286" width="173.5" height="18" rx="3"/>
+      <text x="863" y="300" font-size="15.5" class="mn gd" font-weight="600">17:21</text>
+      <text x="6" y="335" font-size="18" font-weight="700"><tspan class="en">Load tables</tspan><tspan class="de">Tabellen laden</tspan></text>
+      <text x="250" y="334" font-size="15.5" class="sf mn">fab cp · table load</text>
+      <text x="510" y="334" font-size="15.5" class="sf mn"><tspan class="en">Fabric</tspan><tspan class="de">Fabric</tspan></text>
+      <rect class="gq" x="832.0" y="320" width="106.0" height="18" rx="3"/>
+      <text x="946" y="334" font-size="15.5" class="mn gd" font-weight="600">10:36</text>
+      <rect x="0" y="346" width="1320" height="34" style="fill:var(--tint);opacity:.55"/>
+      <text x="6" y="369" font-size="18" font-weight="700"><tspan class="en">Spec</tspan><tspan class="de">Spec</tspan></text>
+      <text x="250" y="368" font-size="15.5" class="sf mn">dwg import · check</text>
+      <text x="510" y="368" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gw" x="857.3" y="354" width="57.7" height="18" rx="3"/>
+      <text x="923" y="368" font-size="15.5" class="mn gd" font-weight="600">5:46</text>
+      <text x="6" y="403" font-size="18" font-weight="700"><tspan class="en">Model to Fabric</tspan><tspan class="de">Modell nach Fabric</tspan></text>
+      <text x="250" y="402" font-size="15.5" class="sf mn">fab import · connector</text>
+      <text x="510" y="402" font-size="15.5" class="sf mn"><tspan class="en">Fabric</tspan><tspan class="de">Fabric</tspan></text>
+      <rect class="gw" x="915.5" y="388" width="49.7" height="18" rx="3"/>
+      <text x="973" y="402" font-size="15.5" class="mn gd" font-weight="600">4:58</text>
+      <rect x="0" y="414" width="1320" height="34" style="fill:var(--tint);opacity:.55"/>
+      <text x="6" y="437" font-size="18" font-weight="700"><tspan class="en">Pages and build</tspan><tspan class="de">Seiten und Build</tspan></text>
+      <text x="250" y="436" font-size="15.5" class="sf mn">dwg app page · build</text>
+      <text x="510" y="436" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gq" x="955.5" y="422" width="12.3" height="18" rx="3"/>
+      <text x="976" y="436" font-size="15.5" class="mn gd" font-weight="600">1:14</text>
+      <text x="6" y="471" font-size="18" font-weight="700"><tspan class="en">Preview, 3 rounds</tspan><tspan class="de">Vorschau, 3 Runden</tspan></text>
+      <text x="250" y="470" font-size="15.5" class="sf mn">queries to Fabric</text>
+      <text x="510" y="470" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gw" x="974.3" y="456" width="102.0" height="18" rx="3"/>
+      <text x="1084" y="470" font-size="15.5" class="mn gd" font-weight="600">10:12</text>
+      <rect x="0" y="482" width="1320" height="34" style="fill:var(--tint);opacity:.55"/>
+      <text x="6" y="505" font-size="18" font-weight="700"><tspan class="en">Independent review</tspan><tspan class="de">Unabhängige Prüfung</tspan></text>
+      <text x="250" y="504" font-size="15.5" class="sf mn">second agent</text>
+      <text x="510" y="504" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gw" x="1074.2" y="490" width="36.5" height="18" rx="3"/>
+      <text x="1119" y="504" font-size="15.5" class="mn gd" font-weight="600">3:39</text>
+      <text x="6" y="539" font-size="18" font-weight="700"><tspan class="en">Deploy 1</tspan><tspan class="de">Deploy 1</tspan></text>
+      <text x="250" y="538" font-size="15.5" class="sf mn">rayfin up · connector</text>
+      <text x="510" y="538" font-size="15.5" class="sf mn"><tspan class="en">Fabric</tspan><tspan class="de">Fabric</tspan></text>
+      <rect class="gq" x="1077.8" y="524" width="24.8" height="18" rx="3"/>
+      <text x="1111" y="538" font-size="15.5" class="mn gd" font-weight="600">2:29</text>
+      <rect x="0" y="550" width="1320" height="34" style="fill:var(--tint);opacity:.55"/>
+      <text x="6" y="573" font-size="18" font-weight="700"><tspan class="en">Fix the findings</tspan><tspan class="de">Befunde umsetzen</tspan></text>
+      <text x="250" y="572" font-size="15.5" class="sf mn">mockup · finish</text>
+      <text x="510" y="572" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gw" x="1111.7" y="558" width="90.0" height="18" rx="3"/>
+      <text x="1210" y="572" font-size="15.5" class="mn gd" font-weight="600">9:00</text>
+      <text x="6" y="607" font-size="18" font-weight="700"><tspan class="en">Deploy 2 and 3</tspan><tspan class="de">Deploy 2 und 3</tspan></text>
+      <text x="250" y="606" font-size="15.5" class="sf mn">rayfin up</text>
+      <text x="510" y="606" font-size="15.5" class="sf mn"><tspan class="en">Fabric</tspan><tspan class="de">Fabric</tspan></text>
+      <rect class="gq" x="1165.8" y="592" width="8.7" height="18" rx="3"/>
+      <rect class="gq" x="1202.5" y="592" width="8.8" height="18" rx="3"/>
+      <text x="1219" y="606" font-size="15.5" class="mn gd" font-weight="600">0:52 + 0:53</text>
+      <rect x="0" y="618" width="1320" height="34" style="fill:var(--tint);opacity:.55"/>
+      <text x="6" y="641" font-size="18" font-weight="700"><tspan class="en">fabscan</tspan><tspan class="de">fabscan</tspan></text>
+      <text x="250" y="640" font-size="15.5" class="sf mn">fabscan 0.8.1</text>
+      <text x="510" y="640" font-size="15.5" class="sf mn"><tspan class="en">local</tspan><tspan class="de">lokal</tspan></text>
+      <rect class="gq" x="1222.3" y="626" width="3.0" height="18" rx="3"/>
+      <text x="1233" y="640" font-size="15.5" class="mn gd" font-weight="600">0:12</text>
+      <line class="lna dsh" x1="1103" y1="68" x2="1103" y2="688"/>
+      <text x="1095" y="684" font-size="17" font-weight="700" text-anchor="end" style="fill:var(--accent)"><tspan class="en">first deploy · 49:15</tspan><tspan class="de">erster Deploy · 49:15</tspan></text>
+      <line class="lna dsh" x1="1211" y1="30" x2="1211" y2="658"/>
+      <text x="1203" y="30" font-size="17" font-weight="700" text-anchor="end" style="fill:var(--accent)"><tspan class="en">final state · 60:07</tspan><tspan class="de">Endstand · 60:07</tspan></text>
+      <rect class="gw" x="6" y="668" width="34" height="16" rx="3"/><text x="48" y="682" font-size="16" class="sf"><tspan class="en">work: an agent designs, writes or checks</tspan><tspan class="de">Arbeit: ein Agent entwirft, schreibt oder prüft</tspan></text>
+      <rect class="gq" x="400" y="668" width="34" height="16" rx="3"/><text x="442" y="682" font-size="16" class="sf"><tspan class="en">waiting: a command runs</tspan><tspan class="de">Warten: ein Befehl läuft</tspan></text>
+      </svg>
+    </div>
+    <div class="stack" style="gap:14px">
+      <div class="num acc"><b>49:15</b><span data-en="minutes from the start to the first deploy">Minuten vom Start bis zum ersten Deploy</span></div>
+      <div class="num"><b>60:07</b><span data-en="to the final state, after an independent review and two fixes">bis zum Endstand, nach unabhängiger Prüfung und zwei Nachbesserungen</span></div>
+      <div class="num"><b data-en="about 25">rund 25</b><span data-en="minutes of it are waiting on tools, about 15 when they run side by side (added up from the log, not measured in one go)">Minuten davon sind Warten auf Werkzeuge, rund 15, wenn sie nebeneinander laufen (aus dem Protokoll gerechnet, nicht am Stück gemessen)</span></div>
+      <div class="card" style="padding:14px 20px"><p style="font-size:21px;line-height:1.36" data-en="The rest was design, writing scripts, debugging and polishing. Four agents: main session, data, model, reviewer.">Der Rest war Entwurf, Skripte schreiben, Fehlersuche und Nachbessern. Vier Agenten: Hauptsitzung, Daten, Modell, Prüfer.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span data-en="A fresh case: the invented brewery ZLATY LEV with its own restaurants. Times from the timestamps of the scripts. The machine was busy: 30 Node processes of other sessions at the start.">Ein frischer Fall: die erfundene Brauerei ZLATY LEV mit eigenen Gaststätten. Zeiten aus den Zeitstempeln der Skripte. Der Rechner war belegt: 30 Node-Prozesse anderer Sitzungen beim Start.</span><span data-en="Much ran side by side, the bars overlap">Vieles lief nebeneinander, die Balken überlappen</span></div>
+</section>
+
+<!-- ZL-RUN 2 · THE RESULT -->
+<section class="slide" data-chapter="Durchlauf" data-chapter-en="One run">
+  <div class="kicker" data-en="One run, logged · the result">Ein Durchlauf, protokolliert · das Ergebnis</div>
+  <h2 class="t" style="max-width:none" data-en="Three pages, 16 tiles, one semantic model">Drei Seiten, 16 Kacheln, ein Semantikmodell</h2>
+  <p class="lead" style="max-width:none;margin-bottom:14px;font-size:26px" data-en="Fabric App “ZLATY LEV Sales”: 15 ChartKitchen tiles and one P&amp;L Statement tile, three slicers, three saved filters, on a Direct Lake model with 131 measures. The story in the data: net sales 2026 to November up 4.5 % on prior year, 2.7 % below plan.">Fabric App „ZLATY LEV Sales“: 15 ChartKitchen-Kacheln und eine P&amp;L-Statement-Kachel, drei Slicer, drei gespeicherte Filter, auf einem Direct-Lake-Modell mit 131 Measures. Die Geschichte in den Daten: Netto-Umsatz 2026 bis November +4,5 % zum Vorjahr, 2,7 % unter Plan.</p>
+  <div class="cols" style="grid-template-columns:1.92fr 1fr;grid-template-rows:minmax(0,1fr);gap:22px;flex:1;min-height:0">
+    <div class="fig"><p class="fig-title" data-en="<b>Overview</b> · where do we stand against plan and prior year"><b>Overview</b> · wo stehen wir gegen Plan und Vorjahr</p><img src="assets/img/zl-overview.webp" alt="App-Seite Overview"></div>
+    <div class="twofig" style="display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:14px;min-height:0">
+      <div class="fig"><p class="fig-title" data-en="<b>Details</b> · products, customers, channels by month"><b>Details</b> · Produkte, Kunden, Kanäle je Monat</p><img src="assets/img/zl-details.webp" alt="App-Seite Details"></div>
+      <div class="fig"><p class="fig-title" data-en="<b>Drill-through</b> · channel down to the customer"><b>Drill-through</b> · Kanal bis zum Kunden</p><img src="assets/img/zl-drill.webp" alt="App-Seite Drill-through"></div>
+    </div>
+  </div>
+  <div class="foot"><span data-en="Pictures: local preview of the generated code, the queries answered by the semantic model in Fabric. The app is deployed; behind the sign-in nobody has looked at it yet.">Bilder: lokale Vorschau des erzeugten Codes, die Abfragen beantwortet das Semantikmodell in Fabric. Die App ist deployt; hinter der Anmeldung hat sie noch niemand angesehen.</span><span data-en="Click a picture to zoom">Bild anklicken zum Vergrößern</span></div>
+</section>
+
+<!-- ZL-RUN 3 · A CHANGE AFTER FEEDBACK -->
+<section class="slide" data-chapter="Durchlauf" data-chapter-en="One run">
+  <div class="kicker" data-en="One run, logged · a change after feedback">Ein Durchlauf, protokolliert · eine Änderung nach Feedback</div>
+  <h2 class="t" style="max-width:none" data-en="Feedback at 22:49, deployed at 23:06">Rückmeldung um 22:49, deployt um 23:06</h2>
+  <div class="cols" style="grid-template-columns:1fr 560px;gap:32px;margin-top:10px">
+    <div class="twofig">
+      <div class="fig"><p class="fig-title" data-en="<b>Before</b> · waterfall prior year to actual: four narrow steps between two tall columns"><b>Vorher</b> · Wasserfall Vorjahr → Ist: vier schmale Stufen zwischen zwei hohen Säulen</p><img src="assets/img/zl-bridge-before.webp" alt="Kanal-Kachel als Wasserfall"></div>
+      <div class="fig"><p class="fig-title" data-en="<b>After</b> · ChartKitchen · vertical bridge plan to actual, variance per channel"><b>Nachher</b> · ChartKitchen · vertikale Brücke Plan → Ist, Abweichung je Kanal</p><img src="assets/img/zl-bridge-after.webp" alt="Kanal-Kachel als vertikale Strukturbrücke"></div>
+    </div>
+    <div class="stack" style="gap:14px">
+      <div class="nums">
+        <div class="num acc"><b>17 min</b><span data-en="from the feedback to the deploy, 7 of them waiting for the choice">von der Rückmeldung bis zum Deploy, davon 7 Warten auf die Auswahl</span></div>
+        <div class="num"><b>53 s</b><span data-en="the deploy itself, one <code>rayfin up</code>">der Deploy selbst, ein <code>rayfin up</code></span></div>
+      </div>
+      <div class="card acc" style="padding:16px 22px"><div class="n" data-en="What changed">Was sich geändert hat</div><ul style="margin-top:8px">
+        <li style="font-size:22px" data-en="One template (C17) and one step in the touch-up script. Same tile, same place, the page did not move.">Ein Template (C17) und ein Schritt im Feinschliff-Skript. Gleiche Kachel, gleicher Platz, die Seite blieb stehen.</li>
+        <li style="font-size:22px" data-en="Two variants built in six minutes, both in the local preview, light and dark.">Zwei Varianten in sechs Minuten gebaut, beide in der lokalen Vorschau, hell und dunkel.</li>
+        <li style="font-size:22px" data-en="All eight variances match DAX on the model.">Alle acht Abweichungen stimmen mit DAX auf dem Modell überein.</li></ul></div>
+      <div class="card" style="padding:16px 22px"><div class="n" data-en="Why plan to actual">Warum Plan → Ist</div><p style="font-size:22px;line-height:1.38;margin-top:6px" data-en="The bridge ends on the −338K of the KPI card and explains them by channel: own restaurants +225K, wholesale −397K.">Die Brücke endet auf den −338K der KPI-Karte und erklärt sie nach Kanal: eigene Gaststätten +225K, Wholesale −397K.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span data-en="The sketch in MockupKitchen still shows the waterfall: the bridge is made in the touch-up after the import">Die Skizze in der MockupKitchen zeigt weiter den Wasserfall: Die Brücke entsteht im Feinschliff nach dem Import</span><span data-en="The other variant stays as a checked alternative">Die andere Variante bleibt als geprüfte Alternative</span></div>
+</section>
+
 <!-- 12 RULES WHERE -->
 <section class="slide" data-chapter="Was bleibt" data-chapter-en="What remains">
   <div class="kicker" data-en="Who carries which rule">Wer welche Regel trägt</div>
@@ -920,6 +1094,139 @@ Daten:            fabscan-bericht\befunde.json · befunde.csv
     </div>
   </div>
   <div class="foot"><span data-en="Run over a fresh Rayfin project with the two demo pages, built locally, not deployed · column headers shortened, the report is in German">Lauf über ein frisches Rayfin-Projekt mit den zwei Demo-Seiten, lokal gebaut, nicht deployt · Spaltenköpfe gekürzt, der Bericht ist deutsch</span><span>fabric-app-scanner</span></div>
+</section>
+
+<!-- ZL-RUN APPENDIX R1 to R6 -->
+<section class="slide appx" data-chapter="Anhang" data-chapter-en="Appendix">
+  <div class="kicker" data-en="R1 · run log · data and model">R1 · Durchlauf · Daten und Modell</div>
+  <h2 class="t" style="max-width:none" data-en="Ten Delta tables, 131 measures, Direct Lake">Zehn Delta-Tabellen, 131 Measures, Direct Lake</h2>
+  <div class="cols c2 hug mid" style="align-items:stretch">
+    <div class="stack">
+      <div class="fig"><p class="fig-title" data-en="<b>Lakehouse</b> · output of <code>fab ls</code> after the load"><b>Lakehouse</b> · Ausgabe von <code>fab ls</code> nach dem Laden</p><img src="assets/img/zl-lakehouse-tables.webp" alt="Tabellen im Lakehouse"></div>
+<pre class="termfig" style="flex:0 0 auto;font-size:19px"><span class="d"># items in the workspace DEMO DATA BASH 2026</span>
+ZlatyLevData.Lakehouse
+ZlatyLevData.SQLEndpoint
+ZLATY LEV Controlling.SemanticModel
+ZLATY_LEV_Sales_connector.UserDataFunction
+<span class="d"># the app item itself is not listed by fab ls</span></pre>
+    </div>
+    <div class="stack">
+      <div class="nums">
+        <div class="num"><b>151,851</b><span data-en="sales rows: actuals per day, product and customer, 2024 to November 2026">Umsatzzeilen: Ist je Tag, Produkt und Kunde, 2024 bis November 2026</span></div>
+        <div class="num"><b>20,439</b><span data-en="plan and forecast rows per month, product and customer">Plan- und Forecast-Zeilen je Monat, Produkt und Kunde</span></div>
+        <div class="num acc"><b>131</b><span data-en="measures: sales 56, general ledger 56, purchases 19">Measures: Sales 56, General Ledger 56, Purchases 19</span></div>
+        <div class="num"><b data-en="2.55 MB">2,55 MB</b><span data-en="of Parquet, generated by a script in about 8 s">Parquet, von einem Skript in rund 8 s erzeugt</span></div>
+      </div>
+      <div class="card" style="padding:16px 22px"><ul>
+        <li style="font-size:22px" data-en="Model generated as TMDL, <code>te validate</code> without errors, then <code>fab import</code> (29 s) and a refresh.">Modell als TMDL erzeugt, <code>te validate</code> ohne Fehler, dann <code>fab import</code> (29 s) und ein Refresh.</li>
+        <li style="font-size:22px" data-en="Naming pattern <code>&amp;lt;measure&amp;gt; AC|PY|PL|FC</code>. Plan is only compared over the months with actuals.">Namensmuster <code>&lt;Kennzahl&gt; AC|PY|PL|FC</code>. Plan wird nur über die Monate mit Ist verglichen.</li>
+        <li style="font-size:22px" data-en="The story is built into the data and every figure is recomputed with DAX.">Die Geschichte ist in die Daten gebaut, jede Zahl ist mit DAX nachgerechnet.</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span data-en="All names invented, all data synthetic · first table 216 s to load, every further one 43 to 47 s">Alle Namen erfunden, alle Daten synthetisch · erste Tabelle 216 s zum Laden, jede weitere 43 bis 47 s</span><span data-en="Run of 1.12.2026">Durchlauf vom 1.12.2026</span></div>
+</section>
+
+<section class="slide appx" data-chapter="Anhang" data-chapter-en="Appendix">
+  <div class="kicker" data-en="R2 · run log · MockupKitchen">R2 · Durchlauf · MockupKitchen</div>
+  <h2 class="t" style="max-width:none" data-en="Assistant, set up each tile, export">Assistent, jede Kachel einrichten, exportieren</h2>
+  <div class="demo2" style="grid-template-columns:520px 1fr">
+    <div class="stack" style="gap:14px">
+      <div class="nums">
+        <div class="num acc"><b>219</b><span data-en="clicks">Klicks</span></div>
+        <div class="num"><b>98</b><span data-en="text inputs">Texteingaben</span></div>
+        <div class="num"><b data-en="136.6 s">136,6 s</b><span data-en="machine time, driven by a script">Maschinenzeit, von einem Skript bedient</span></div>
+        <div class="num"><b>7</b><span data-en="tiles from a template of the visuals">Kacheln aus einem Template der Visuals</span></div>
+      </div>
+      <div class="card" style="padding:16px 22px"><ul>
+        <li style="font-size:22px" data-en="Target Fabric App, Full HD, own model, use case Sales, three pages: Overview, Details, Drill.">Ziel Fabric App, Full HD, eigenes Modell, Use Case Sales, drei Seiten: Overview, Details, Drill.</li>
+        <li style="font-size:22px" data-en="With your own model the templates bind no fields: every role by hand.">Mit eigenem Modell binden die Vorlagen keine Felder: jede Rolle von Hand.</li>
+        <li style="font-size:22px" data-en="For a person this is not measured.">Für einen Menschen ist das nicht gemessen.</li></ul></div>
+    </div>
+    <div class="thumbs">
+      <figure><img src="assets/img/zl-mk-assistant.webp" alt=""><figcaption data-en="Assistant · use case Sales">Assistent · Use Case Sales</figcaption></figure>
+      <figure><img src="assets/img/zl-mk-setup.webp" alt=""><figcaption data-en="Set up a tile · KPI net sales">Kachel einrichten · KPI Net sales</figcaption></figure>
+      <figure><img src="assets/img/zl-mk-overview.webp" alt=""><figcaption data-en="Sketch of the page Overview">Entwurf der Seite Overview</figcaption></figure>
+      <figure><img src="assets/img/zl-mk-export.webp" alt=""><figcaption data-en="Export · mockup-spec.json, spec version 4">Export · mockup-spec.json, Spec-Version 4</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span data-en="MockupKitchen 0.14.0, the live page, driven by a browser script the way a person would">MockupKitchen 0.14.0, die Live-Seite, von einem Browser-Skript so bedient, wie ein Mensch es tut</span><span>datenwgknowledgekitchen.com/mockup-kitchen.html</span></div>
+</section>
+
+<section class="slide appx" data-chapter="Anhang" data-chapter-en="Appendix">
+  <div class="kicker" data-en="R3 · run log · spec and dwg">R3 · Durchlauf · Spec und dwg</div>
+  <h2 class="t" style="max-width:none" data-en="Import, touch-up, two checks, pages: under four seconds">Import, Feinschliff, zwei Prüfungen, Seiten: unter vier Sekunden</h2>
+  <div class="cols c12 hug mid">
+    <div class="fig"><p class="fig-title" data-en="<b>app-spec.json</b> · frame, slicers, saved filters"><b>app-spec.json</b> · Rahmen, Slicer, gespeicherte Filter</p><img src="assets/img/zl-spec.webp" alt="Auszug der App-Spec"></div>
+    <div class="fig"><p class="fig-title" data-en="<b>dwg cli</b> · touch-up, lint, check, <code>dwg app page</code> (output in German)"><b>dwg cli</b> · Feinschliff, lint, check, <code>dwg app page</code></p><img src="assets/img/zl-dwg-output.webp" alt="Ausgabe der dwg cli"></div>
+  </div>
+  <div class="foot"><span data-en="Import 1.8 s: 3 pages, 16 tiles, 3 slicers, 4 notes · touch-up 0.2 s · lint 0.3 s: 0 errors · check 0.4 s: 0 errors, 5 warnings on the fixed period filter · pages 0.5 s">Import 1,8 s: 3 Seiten, 16 Kacheln, 3 Slicer, 4 Hinweise · Feinschliff 0,2 s · lint 0,3 s: 0 Fehler · check 0,4 s: 0 Fehler, 5 Warnungen zum festen Zeitraumfilter · Seiten 0,5 s</span><span data-en="The touch-up: ten things the import cannot know">Der Feinschliff: zehn Dinge, die der Import nicht wissen kann</span></div>
+</section>
+
+<section class="slide appx" data-chapter="Anhang" data-chapter-en="Appendix">
+  <div class="kicker" data-en="R4 · run log · deploy">R4 · Durchlauf · Deploy</div>
+  <h2 class="t" style="max-width:none" data-en="First deploy 2:29 minutes, every further one under a minute">Erster Deploy 2:29 Minuten, jeder weitere unter einer Minute</h2>
+  <div class="cols c2 hug mid" style="align-items:stretch">
+    <div class="stack">
+      <div class="fig"><p class="fig-title" data-en="<b>deploy-times.log</b> · three deploys on the evening of the run"><b>deploy-times.log</b> · drei Deploys am Abend des Durchlaufs</p><img src="assets/img/zl-deploy-times.webp" alt="Zeiten der Deploys"></div>
+      <div class="cmds">
+        <div class="cmd"><code>npx rayfin up</code><p data-en="first: 68 s, creates the app item · every further one: 52 to 57 s">erster: 68 s, legt das App-Item an · jeder weitere: 52 bis 57 s</p></div>
+        <div class="cmd"><code>npx rayfin up connector apply</code><p data-en="24 s, “0 applied, 1 skipped”, then a second <code>rayfin up</code>">24 s, „0 applied, 1 skipped“, danach ein zweites <code>rayfin up</code></p></div>
+        <div class="cmd"><code>npx rayfin connector add</code><p data-en="35 to 39 s · the fresh scaffold needs the packs <code>analytics</code> and <code>connectors</code> first">35 bis 39 s · das frische Gerüst braucht vorher die Pakete <code>analytics</code> und <code>connectors</code></p></div>
+      </div>
+    </div>
+    <div class="fig"><p class="fig-title" data-en="<b>The deployed app</b> · as far as anyone has seen it"><b>Die deployte App</b> · so weit sie jemand gesehen hat</p><img src="assets/img/zl-sign-in.webp" alt="Anmeldeschirm der deployten App"><p class="cap" data-en="The app answers under its address with the Fabric sign-in. Behind the sign-in nobody has looked at it yet: data per page, cross filter, saved filters and dark mode are checked only in the local preview.">Die App antwortet unter ihrer Adresse mit der Fabric-Anmeldung. Hinter der Anmeldung hat sie noch niemand angesehen: Daten je Seite, Querfilter, gespeicherte Filter und Dunkelmodus sind nur in der lokalen Vorschau geprüft.</p></div>
+  </div>
+  <div class="foot"><span data-en="Scaffold of the app 5:28 min in the background: <code>create-rayfin</code> 2:06, packages 3:07, analytics pack 0:15">Gerüst der App 5:28 min im Hintergrund: <code>create-rayfin</code> 2:06, Pakete 3:07, Analytics-Paket 0:15</span><span data-en="A person with a Fabric sign-in deploys">Deploy macht ein Mensch mit Fabric-Anmeldung</span></div>
+</section>
+
+<section class="slide appx" data-chapter="Anhang" data-chapter-en="Appendix">
+  <div class="kicker" data-en="R5 · run log · checks">R5 · Durchlauf · Prüfung</div>
+  <h2 class="t" style="max-width:none" data-en="Three checks that do not look at pixels">Drei Prüfungen, die keine Pixel ansehen</h2>
+  <div class="cols c2 hug mid" style="align-items:stretch">
+    <div class="stack">
+      <div class="fig"><p class="fig-title" data-en="<b>DAX spot checks</b> · six queries against the model, all equal to the control values of the generator"><b>DAX-Stichproben</b> · sechs Abfragen gegen das Modell, alle gleich den Kontrollwerten des Generators</p><img src="assets/img/zl-dax-checks.webp" alt="DAX-Stichproben"></div>
+      <table class="mx tm"><thead><tr><th data-en="Figure">Kennzahl</th><th data-en="In the app">In der App</th><th data-en="DAX on the model">DAX auf dem Modell</th></tr></thead><tbody>
+        <tr><td>Net sales AC</td><td>12,377K</td><td class="chk">12 377 089.47</td></tr>
+        <tr><td>Net sales ΔPL</td><td>−338K · −2.7%</td><td class="chk">−338 444.50 · −2.66 %</td></tr>
+        <tr><td>Export DACH ΔPL %</td><td>−22.0%</td><td class="chk">−22.00 %</td></tr>
+      </tbody></table>
+    </div>
+    <div class="stack">
+      <div class="fig"><p class="fig-title" data-en="<b>fabscan 0.8.1</b> · 0 critical, 0 to check, 8 notes, origin traced to the lakehouse (report in German)"><b>fabscan 0.8.1</b> · 0 kritisch, 0 zu prüfen, 8 Hinweise, Herkunft geprüft bis zum Lakehouse</p><img src="assets/img/zl-fabscan.webp" alt="fabscan-Bericht"></div>
+      <div class="card acc" style="padding:16px 22px"><div class="n" data-en="Independent review by a second agent, 3:39 min">Unabhängige Prüfung durch einen zweiten Agenten, 3:39 min</div><ul style="margin-top:8px">
+        <li style="font-size:22px" data-en="The model is correct: price effect plus volume effect gives the variance for all 12 products.">Das Modell stimmt: Preis- plus Mengeneffekt ergibt für alle 12 Produkte die Abweichung.</li>
+        <li style="font-size:22px" data-en="Three findings on the app, all fixed before the final state: cards without variance, plan over unequal periods, forecast nowhere visible.">Drei Befunde zur App, alle vor dem Endstand behoben: Karten ohne Abweichung, Plan über ungleiche Zeiträume, Forecast nirgends sichtbar.</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span data-en="The app values come from the local preview, which sends the same queries to the same model as the deployed app">Die Werte der App stammen aus der lokalen Vorschau, die dieselben Abfragen an dasselbe Modell schickt wie die deployte App</span><span data-en="dwg lint and dwg check: see R3">dwg lint und dwg check: siehe R3</span></div>
+</section>
+
+<section class="slide appx" data-chapter="Anhang" data-chapter-en="Appendix">
+  <div class="kicker" data-en="R6 · run log · single times of the tools">R6 · Durchlauf · Einzelzeiten der Werkzeuge</div>
+  <h2 class="t" style="max-width:none" data-en="What each command takes">Was jeder Befehl braucht</h2>
+  <div class="cols c2 hug mid" style="gap:44px">
+    <table class="mx tm"><thead><tr><th data-en="Command">Befehl</th><th data-en="Measured">Gemessen</th></tr></thead><tbody>
+      <tr><td data-en="App scaffold (create, packages, pack)">App-Gerüst (anlegen, Pakete, Paket)</td><td class="chk">5:28 min</td></tr>
+      <tr><td><code>fab mkdir</code> Lakehouse</td><td class="chk">13 s</td></tr>
+      <tr><td data-en="Load ten tables to Delta">Zehn Tabellen als Delta laden</td><td class="chk">10:36 min</td></tr>
+      <tr><td><code>fab import</code> <span data-en="semantic model">Semantikmodell</span></td><td class="chk">29 s</td></tr>
+      <tr><td data-en="MockupKitchen, whole click path by script">MockupKitchen, ganzer Klickweg per Skript</td><td class="chk" data-en="133 to 140 s">133 bis 140 s</td></tr>
+      <tr><td><code>dwg mockup import</code></td><td class="chk" data-en="1.8 to 2.5 s">1,8 bis 2,5 s</td></tr>
+      <tr><td><code>dwg lint</code> · <code>dwg check</code></td><td class="chk" data-en="0.3 to 0.4 s">0,3 bis 0,4 s</td></tr>
+      <tr><td><code>dwg app page</code></td><td class="chk" data-en="0.5 to 0.6 s">0,5 bis 0,6 s</td></tr>
+    </tbody></table>
+    <table class="mx tm"><thead><tr><th data-en="Command">Befehl</th><th data-en="Measured">Gemessen</th></tr></thead><tbody>
+      <tr><td><code>rayfin connector add</code></td><td class="chk" data-en="35 to 39 s">35 bis 39 s</td></tr>
+      <tr><td data-en="Type check · <code>npm run build:fabric</code>">Typprüfung · <code>npm run build:fabric</code></td><td class="chk">16 s · 30 s</td></tr>
+      <tr><td data-en="Local preview, 3 pages, 26 queries to Fabric">Lokale Vorschau, 3 Seiten, 26 Abfragen an Fabric</td><td class="chk">57 s</td></tr>
+      <tr><td data-en="DAX spot checks, 6 queries in parallel">DAX-Stichproben, 6 Abfragen parallel</td><td class="chk">13 s</td></tr>
+      <tr><td><code>rayfin up</code> <span data-en="(first)">(erster)</span></td><td class="chk">68 s</td></tr>
+      <tr><td><code>rayfin up connector apply</code></td><td class="chk">24 s</td></tr>
+      <tr><td><code>rayfin up</code> <span data-en="(every further one)">(jeder weitere)</span></td><td class="chk" data-en="52 to 57 s">52 bis 57 s</td></tr>
+      <tr><td>fabscan</td><td class="chk">12 s</td></tr>
+    </tbody></table>
+  </div>
+  <div class="foot"><span data-en="Added up, the tools take about 25 minutes of waiting, about 15 when scaffold, load and mockup run side by side. The rest of the 60 minutes was design, scripts, debugging and polishing.">Zusammengerechnet warten die Werkzeuge rund 25 Minuten, rund 15, wenn Gerüst, Laden und Mockup nebeneinander laufen. Der Rest der 60 Minuten war Entwurf, Skripte, Fehlersuche und Nachbessern.</span><span data-en="Times from the logs of the run, 1.12.2026">Zeiten aus den Logs des Durchlaufs, 1.12.2026</span></div>
 </section>
 
 <section class="slide appx" data-chapter="Anhang" data-chapter-en="Appendix">
