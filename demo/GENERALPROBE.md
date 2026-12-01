@@ -16,7 +16,7 @@ Dauer: rund 25 Minuten, davon 9 Minuten Warten auf das Gerüst.
 | Fabric CLI | `fab` ist angemeldet. Vier Workspaces sichtbar, darunter „Budapest BI Forum“ mit dem Modell |
 | Kapazitäten | drei in North Europe: eine F2, die Trial-Kapazität (FTL64), Premium Per User. **Vorschlag: die Trial-Kapazität**; die F2 drosselt schnell |
 | IDs | `demo\local.env.ps1` (nicht im Git) mit Modell-ID, Item-Namen und Arbeitsordner; die Workspace-ID kommt dazu, sobald der Workspace existiert |
-| Rückfall-Gerüst | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo`, angelegt am 1.12. mit `demo.ps1 -Step scaffold` (zugleich der erste Lauf dieses Schritts unter PowerShell). Fertig ist es, wenn dort `packages\frontend\src\hooks\use-semantic-model-query.ts` liegt; beim Schreiben dieses Zettels lief die Paketinstallation noch. Ohne Konnektor und ohne Seiten. Bleibt bis nach dem Vortrag stehen |
+| Rückfall-Gerüst | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo`, angelegt am 1.12. mit `demo.ps1 -Step scaffold` (der erste Lauf dieses Schritts unter PowerShell, er lief durch). Frisches Rayfin-Projekt mit Paketen und Analytics-Paket, ohne Konnektor und ohne Seiten. Bleibt bis nach dem Vortrag stehen. Der Lauf brauchte 32 Minuten, weil der Rechner unter Last stand (siehe `DEMO.md`, „Rechner ruhig“) |
 | Geprobte Dateien | `demo\spec\mockup-spec.json` (Export) und `demo\spec\app-spec.json` (fertige Spec) |
 | Rayfin | angemeldet (`npx rayfin login status` zeigt „Signed in“ und die Ablaufzeit); vor Phase `run` neu prüfen |
 | Modell-Workspace | „Budapest BI Forum“ liegt auf der Trial-Kapazität, das Modell ist da |

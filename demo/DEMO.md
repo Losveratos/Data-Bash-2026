@@ -78,10 +78,10 @@ nichts.
 | Fabric im Browser | Workspace offen, angemeldet mit dem Konto, das auch `rayfin login` nutzt | Modell „Budapest BI Forum“ sichtbar |
 | Tenant und Kapazität | Schalter „Fabric Apps (preview)“ und „Semantic Model Execute Queries REST API“, Region mit Fabric Apps, Kapazität nicht gedrosselt | Am 17.11. lief es in North Europe. F2 drosselt schnell (429, „capacity exhausted“) |
 | fabscan | `pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"` | `fabscan --version` 0.6.2 oder neuer. Auf dem Demo-Laptop war es am 1.12. nicht installiert |
-| Rückfall-App | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo` (am 1.12. mit Schritt 0 angelegt; fertig, wenn `packages\frontend\src\hooks\use-semantic-model-query.ts` existiert) | Falls das Gerüst live nicht rechtzeitig fertig wird: `$env:DATABASH_WORK` auf den Ordner `databash-rueckfall` setzen |
+| Rückfall-App | `%USERPROFILE%\Desktop\fabric-apps\databash-rueckfall\databash-demo` liegt bereit (am 1.12. mit Schritt 0 angelegt: Pakete und Analytics-Paket, kein Konnektor, keine Seiten) | Falls das Gerüst live nicht rechtzeitig fertig wird: `$env:DATABASH_WORK` auf den Ordner `databash-rueckfall` setzen |
 | Download-Ordner | keine alte `mockup-spec.json` in `Downloads` | Sonst heißt der Export `mockup-spec (1).json` |
 | Zwei Terminals | Windows Terminal, Schrift groß, beide in `…\Data Bash 2026\demo` | Terminal 2 nur für Schritt 0 |
-| Rechner ruhig | alle anderen Claude-Sitzungen, Builds und `npm`-Läufe beenden | Am 1.12. brauchte `npm install` allein 4:25 min, mit drei parallelen npm-Läufen anderer Sitzungen über 13 min |
+| Rechner ruhig | alle anderen Claude-Sitzungen, Builds und `npm`-Läufe beenden | Am 1.12. zweimal gemessen: Schritt 0 allein 8:47 min (`npm install` 4:25 min); mit parallelen npm-Läufen anderer Sitzungen 32 min (`npm install` 18 min, Analytics-Paket 2 min) |
 
 ## Ablauf mit Zeitmarken
 
@@ -285,7 +285,7 @@ aufzeichnen. Das ist zugleich die Rückfall-Aufzeichnung und schließt die ungep
 | Punkt | Stand | Wert |
 | --- | --- | --- |
 | `create-rayfin` | gemessen 1.12., ein Lauf | 3:56 min |
-| `npx -y npm@11 install` | gemessen 1.12., ein Lauf | 4:25 min |
+| `npx -y npm@11 install` | gemessen 1.12., zwei Läufe | 4:25 min bei ruhigem Rechner, 18 min unter Last |
 | Analytics-Paket | gemessen 1.12. | 0:26 min |
 | MockupKitchen, Klickweg | mit Browser-Skript gezählt, lokale Kopie von 0.12.1 | 85 Klicks, 22 Eingaben, Maschine 64 s |
 | MockupKitchen, Dauer mit Mensch | **nicht gemessen**, geschätzt | 6 bis 7 min ohne Reden |

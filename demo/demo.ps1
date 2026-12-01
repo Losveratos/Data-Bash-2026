@@ -54,7 +54,7 @@ function run {
 }
 function say($Text, $Color = 'Green') { Write-Host $Text -ForegroundColor $Color }
 function done-step {
-    say ('--- step {0} done in {1:N0} s' -f $Step, $sw.Elapsed.TotalSeconds)
+    say ('--- step {0} done in {1} s' -f $Step, [int]$sw.Elapsed.TotalSeconds)
     if ($Pause) { Read-Host 'Enter to continue' | Out-Null }
 }
 function has-connector { (Test-Path (Join-Path $App 'rayfin\rayfin.yml')) -and ((Get-Content (Join-Path $App 'rayfin\rayfin.yml') -Raw) -match "name:\s*$Connector\b") }
