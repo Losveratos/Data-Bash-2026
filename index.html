@@ -626,7 +626,7 @@ body.hud #hud{display:block}
     </div>
 <pre class="termfig"><span class="p">PS&gt;</span> <span class="c">node dwg.mjs mockup import</span> --in mockup-spec.json `
       --out app-spec.json --model $Model
-    <span class="ok">2 pages, 3 tiles, 2 slicers</span> <span class="d">· 1 note</span>
+    <span class="ok">2 pages, 3 tiles, 2 slicers</span> <span class="d">· 2 notes</span>
 
 <span class="p">PS&gt;</span> <span class="c">node dwg.mjs lint</span> --spec app-spec.json
     <span class="ok">0 errors, 0 warnings</span> <span class="d">· pixel grid, contrast, sizes</span>
@@ -786,10 +786,10 @@ body.hud #hud{display:block}
   <div class="mid"><div class="waves">
     <div class="wave done"><div class="no" data-en="IN PLACE · LIVE">STEHT · LIVE</div><h3 data-en="The chain runs">Die Kette läuft</h3><ul>
       <li data-en="MockupKitchen reads your TMDL, dwg reads the export, phone format included">MockupKitchen liest dein TMDL, dwg liest den Export, auch im Handy-Format</li>
-      <li data-en="English app through <code>lang</code>, numbers in en-US">Englische App über <code>lang</code>, Zahlen in en-US</li>
+      <li data-en="An English mockup gives an English app, numbers in en-US">Aus einem englischen Mockup wird eine englische App, Zahlen in en-US</li>
       <li data-en="Notation check and a common scale in the CLI">Notationsprüfung und gemeinsame Skala in der CLI</li></ul><span class="tag">dwg main · CK 1.61 · P&amp;L 1.11</span></div>
     <div class="wave next"><div class="no" data-en="GAP 1">LÜCKE 1</div><h3 data-en="Touch-ups after the import">Handgriffe nach dem Import</h3><ul>
-      <li data-en="Language, fixed page filters and the account roles of the P&amp;L go into the spec by script today">Sprache, feste Seitenfilter und die Konto-Rollen der GuV kommen heute per Skript in die Spec</li>
+      <li data-en="Fixed page filters and the account roles of the P&amp;L go into the spec by script today">Feste Seitenfilter und die Konto-Rollen der GuV kommen heute per Skript in die Spec</li>
       <li data-en="With your own model the templates bind by name and miss: every role by hand">Mit eigenem Modell binden die Templates nach Namen und treffen daneben: jede Rolle von Hand</li></ul><span class="tag">MockupKitchen · dwg mockup import</span></div>
     <div class="wave next"><div class="no" data-en="GAP 2">LÜCKE 2</div><h3 data-en="The app from zero">Die App von null</h3><ul>
       <li data-en="No <code>dwg app new</code>: scaffold and packages take a good eight minutes">Kein <code>dwg app new</code>: Gerüst und Pakete brauchen gut acht Minuten</li>
@@ -849,18 +849,20 @@ body.hud #hud{display:block}
 <pre class="termfig" style="flex:0 0 auto;align-self:stretch"><span class="p">PS&gt;</span> <span class="c">node dwg.mjs mockup import</span> --in mockup-spec.json `
       --out app-spec.json --model $Model
     <span class="ok">2 pages, 3 tiles, 2 slicers</span>
-    <span class="d">note: "Revenue vs prior year by month": scenario
+    <span class="d">note: slicers "Jahr", "Region": the label is the
+          column name of the model
+    note: "Revenue vs prior year by month": scenario
           AC/PY, but "Revenue FC" (FC) is bound</span>
     <span class="ok">dwg lint: 0 errors, 0 warnings</span>
 
 <span class="p">PS&gt;</span> <span class="c">node finish.mjs</span> app-spec.json
-    <span class="d">1  "lang": "en"
-    2  slicer label "Jahr" → "Year"
-    3  page filters: Period Status = Actual,
+    <span class="d">1  slicer label "Jahr" → "Year"
+    2  page filters: Period Status = Actual,
        Statement = Income statement
-    4  P&amp;L tile: eight account roles
-    5  colours back to the default of the visual
-    6  million EUR, title lines, P&amp;L on level 1</span>
+    3  P&amp;L tile: eight account roles
+    4  million EUR, title lines, P&amp;L on level 1
+    already done by dwg mockup import:
+       language, variance colours</span>
 
 <span class="p">PS&gt;</span> <span class="c">node dwg.mjs check</span> --spec app-spec.json --model $Model
     <span class="ok">0 errors</span> <span class="d">· 2 warnings: fixed time filter, shown as a chip</span></pre>

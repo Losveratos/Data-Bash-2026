@@ -102,7 +102,7 @@ switch ($Step) {
     # -------------------------------------------------------------------------------------------------
     #  spec (12:00) - MockupKitchen export -> app spec
     #  Measured: import 2.4 to 3.2 s, finish 0.2 s, lint 0.5 s, check 0.5 to 0.8 s.
-    #  Expected: "2 Seiten, 3 Kacheln, 2 Slicer", one note (Revenue FC as second reference), lint 0/0/0,
+    #  Expected: "2 Seiten, 3 Kacheln, 2 Slicer", two notes (slicer labels are column names; Revenue FC as second reference), lint 0/0/0,
     #  check "0 Fehler, 2 Warnungen" (TIME_FILTER: the fixed filter Period Status = Actual, shown as a chip).
     # -------------------------------------------------------------------------------------------------
     'spec' {
